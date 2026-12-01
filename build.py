@@ -1,5 +1,5 @@
 # Builds index.html from src/template.html.
-# Inserts the goal list, the wasm solver and ALL languages found in lang/.
+# Inserts the goal list, the wasm solver, ALL languages found in lang/ and ALL sounds in sound/.
 # A language = lang/<id>.json (code, name, strings) + optional lang/<id>.png (flag, 48x32 px).
 import base64, glob, json, os
 
@@ -18,8 +18,16 @@ for path in sorted(glob.glob('lang/*.json')):
                   'flag': flag, 'strings': data.get('strings', {})})
     print('language:', lid, 'flag' if flag else 'no flag')
 
+sounds = []
+for path in sorted(glob.glob('sound/*')):
+    ext = os.path.splitext(path)[1].lower()
+    mime = {'.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg'}.get(ext)
+    if mime:
+        sounds.append('data:' + mime + ';base64,' + base64.b64encode(open(path, 'rb').read()).decode())
+        print('sound:', os.path.basename(path))
+
 lj = json.dumps(langs, ensure_ascii=False).replace('</', '<\\/')
 t = open('src/template.html', encoding='utf-8').read()
-out = t.replace('__GOALS__', json.dumps(goals)).replace('__WASM__', wasm).replace('__LANGS__', lj)
+out = t.replace('__GOALS__', json.dumps(goals)).replace('__WASM__', wasm).replace('__LANGS__', lj).replace('__SOUNDS__', json.dumps(sounds))
 open('index.html', 'w', encoding='utf-8').write(out)
 print('index.html written')

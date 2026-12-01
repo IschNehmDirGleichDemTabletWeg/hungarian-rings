@@ -13,6 +13,7 @@ Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedd
 - **Mischen / Shuffle** (button in the upper ring): shuffles the board from the chosen goal, so the puzzle is always solvable.
 - **Lösung (hint) toggle**: shows the next move only, never moves for you. The matching arrow button turns blue. The text shows ring and direction, e.g. "Unten ↺ 3" (bottom ring, counter-clockwise, 3 steps).
 - **Bauen (build mode)**: pick a colour and tap beads to recreate the state of your real puzzle, then press Fertig. A solution is computed for that state.
+- **Colors** menu (theme and bead colors) and 3D-style beads.
 - Step counter and a **Help** lightbox (top right) with a link to this README.
 - Works on phones (touch) and in light/dark mode.
 - **Multilingual**: language menu (flag + code) top right, German and English included, more languages can be added by dropping files into `lang/` (see "Translating").
@@ -56,6 +57,7 @@ Hungarian Rings was patented as a puzzle in the 1980s by Ernő Pap, sold by Poli
 
 - `index.html` - the finished game (generated, open it directly)
 - `src/template.html` - game source with placeholders for goals, solver and languages
+- `sound/` - move sounds (`.mp3`, `.wav` or `.ogg`, short clips under 1 s). One is played at random per ring step. Add more files and run `build.py`.
 - `lang/` - one `<id>.json` and one `<id>.png` flag per language, e.g. `de-de.json` / `de-de.png`
 - `build.py` - builds `index.html` from the template, the solver and all languages in `lang/` (`python3 build.py`)
 - `solver/wasm/beam.c` - beam search solver in C, `beam.wasm` is the compiled version embedded in the game
@@ -80,6 +82,12 @@ The game supports every language that has a file in `lang/`. To add one (e.g. It
 The start language is the browser language if available (exact match, then same language), otherwise English. The choice is stored in `localStorage`.
 
 ## Changelog
+
+### v1.2
+- Colors lightbox: Auto / Light / Dark theme, 12 bead colors (red, yellow, green, blue, white, black, orange, purple, pink, turquoise, brown, gray) chosen per group via dropdown (no duplicates), 12 preset color schemes (classic, high contrast, color-blind friendly, candy, nature, sunset, ocean, retro, spring, summer, autumn, winter), reset. Stored in the browser.
+- Sound: short move sounds (recordings by the author), a random one per ring step, switchable in the Colors menu.
+- 3D look: shaded, glossy beads with soft shadow and a shaded frame.
+- Build button opens an explanation lightbox (pick a color first, then tap beads).
 
 ### v1.1
 - Simplified UI: removed Undo, Restart and the extra Shuffle button; the in-board button is now called "Mischen" / "Shuffle".
