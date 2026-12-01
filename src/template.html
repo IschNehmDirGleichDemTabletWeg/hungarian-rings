@@ -12,7 +12,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:520px;margin:0 auto;padding:12px 12px 32px}
-h1{font-size:18px;font-weight:600;margin:4px 0 2px}
+.ver{font-size:12px;font-weight:400;color:var(--tx2);margin-left:2px}
+h1{white-space:nowrap;font-size:16px;font-weight:600;margin:4px 0 2px}
 a{color:var(--acc)}
 svg{width:100%;height:auto;display:block;touch-action:manipulation}
 .bead{transition:transform .13s linear}
@@ -36,9 +37,9 @@ button.hint{background:var(--acc);border-color:var(--acc);color:#fff}
 #status{font-size:15px;margin:6px 0;min-height:22px}
 #status.ok{color:var(--ok);font-weight:600}
 .small{font-size:13px;color:var(--tx2)}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
-.hr{display:flex;gap:5px;align-items:center}
-#colorsbtn,#helpbtn,#langbtn{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;font-size:14px;font-weight:600}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;position:relative}
+.hr{display:flex;gap:4px;align-items:center}
+#colorsbtn,#helpbtn,#langbtn{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 8px;font-size:13px;font-weight:600}
 #lb,#lb2,#lb3{display:none;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}
 #lb.open,#lb2.open,#lb3.open{display:flex}
 #lb .box,#lb2 .box,#lb3 .box{position:relative;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:20px 18px 16px;max-width:460px;max-height:85vh;overflow:auto}
@@ -71,7 +72,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;pos
 </head>
 <body>
 <main>
-<header><h1>Hungarian Rings</h1><div class="hr"><button id="colorsbtn" data-i18n="colorsBtn"></button><button id="helpbtn" data-i18n="helpBtn"></button><button id="langbtn" aria-haspopup="listbox"></button><ul id="langmenu" role="listbox"></ul></div></header>
+<header><h1>Hungarian Rings <span class="ver">v__VERSION__</span></h1><div class="hr"><button id="colorsbtn" data-i18n="colorsBtn"></button><button id="helpbtn" data-i18n="helpBtn"></button><button id="langbtn" aria-haspopup="listbox"></button><ul id="langmenu" role="listbox"></ul></div></header>
 <div id="edit">
 <button data-c="R"></button>
 <button data-c="K"></button>
@@ -271,7 +272,7 @@ for(var k in NEED)if(c[k]!==NEED[k])bad.push(t("c_"+SLOT[LET.indexOf(k)])+" "+c[
 if(editMode){st.textContent=bad.length?t("mismatch",{list:bad.join(", ")}):t("countOk");st.className="";}
 else{st.textContent=ok?t("success"):(failed&&target>=0&&!editMode?t("goalFail"):msg);st.className=ok?"ok":"";}
 document.getElementById("count").textContent=t("count",{n:hist.length});
-togR.setAttribute("fill",showHint?"var(--acc)":"var(--card)");togT.textContent=t("hint",{s:t(showHint?"on":"off")});togT.setAttribute("fill",showHint?"#fff":"var(--tx)");
+togR.setAttribute("fill",showHint?"var(--acc)":"var(--card)");togT.textContent=t("hint",{s:t(showHint?"on":"off")});togT.setAttribute("font-size",togT.textContent.length>12?Math.max(26,Math.floor(500/togT.textContent.length)):42);togT.setAttribute("fill",showHint?"#fff":"var(--tx)");
 document.getElementById("edit").style.display=editMode?"flex":"none";
 document.getElementById("bauen").className=editMode?"on":"";
 document.querySelectorAll("#edit [data-c]").forEach(function(b){var cc=b.dataset.c;b.textContent=c[cc]+"/"+NEED[cc];b.className=(cc===brush)?"sel":"";});

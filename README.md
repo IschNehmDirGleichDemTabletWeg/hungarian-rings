@@ -59,6 +59,7 @@ Hungarian Rings was patented as a puzzle in the 1980s by Ernő Pap, sold by Poli
 - `src/template.html` - game source with placeholders for goals, solver and languages
 - `sound/` - move sounds (`.mp3`, `.wav` or `.ogg`, short clips under 1 s). One is played at random per ring step. Add more files and run `build.py`.
 - `lang/` - one `<id>.json` and one `<id>.png` flag per language, e.g. `de-de.json` / `de-de.png`
+- `VERSION` - version number shown in the game (edit it, then run `build.py`)
 - `build.py` - builds `index.html` from the template, the solver and all languages in `lang/` (`python3 build.py`)
 - `solver/wasm/beam.c` - beam search solver in C, `beam.wasm` is the compiled version embedded in the game
 - `solver/wasm/test*.js` - Node tests for the wasm solver
@@ -81,10 +82,30 @@ The game supports every language that has a file in `lang/`. To add one (e.g. It
 
 The start language is the browser language if available (exact match, then same language), otherwise English. The choice is stored in `localStorage`.
 
+## Languages
+
+| Code | Language | File |
+|------|----------|------|
+| DE | Deutsch | `lang/de-de.json` |
+| EN | English | `lang/en-us.json` |
+| CS | Cestina (Czech) | `lang/cs-cz.json` |
+| ES | Espanol | `lang/es-es.json` |
+| FR | Francais | `lang/fr-fr.json` |
+| HU | Magyar | `lang/hu-hu.json` |
+| IT | Italiano | `lang/it-it.json` |
+| PL | Polski | `lang/pl-pl.json` |
+| PT | Portugues (Portugal) | `lang/pt-pt.json` |
+
+**Note: translations may contain errors.** German and English are the reference translations. The other languages were machine-translated by Claude and have not been reviewed by native speakers. Corrections via pull request are very welcome. Other scripts (Greek, Cyrillic, ...) work the same way: just add `lang/<id>.json` and `lang/<id>.png`.
+
 ## Changelog
 
-### Unreleased
-- Red is now a true red (was too close to pink). The target list is now a custom dropdown with real colored dots (no emoji), always showing the classic colors (red, black, yellow, blue) as round dots on every device.
+### v1.3
+- New languages: Czech, Spanish, French, Hungarian, Italian, Polish, Portuguese (machine-translated, review welcome). Long toggle labels shrink to fit.
+- Version number shown behind the title (taken from the file `VERSION` by `build.py`).
+- Red is now a true red (was too close to pink).
+- The target list is a custom dropdown with round dots in the classic colors (red, black, yellow, blue) instead of emoji.
+- README: credits and translation disclaimer.
 
 ### v1.2
 - Colors lightbox: Auto / Light / Dark theme, 12 bead colors (red, yellow, green, blue, white, black, orange, purple, pink, turquoise, brown, gray) chosen per group via dropdown (no duplicates), 12 preset color schemes (classic, high contrast, color-blind friendly, candy, nature, sunset, ocean, retro, spring, summer, autumn, winter), reset. Stored in the browser.
@@ -114,4 +135,4 @@ https://github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings
 
 ## Credits
 
-Built in conversation with Claude (Anthropic).
+This project was developed in close collaboration with **Claude** (Anthropic) via claude.ai: puzzle model, solver, game, translations and documentation were created together in conversation. Ideas, testing, recordings (move sounds) and the final decisions came from the repository owner.
