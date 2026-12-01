@@ -69,6 +69,8 @@
     "s_spring": "Frühling",
     "s_summer": "Sommer",
     "s_autumn": "Herbst",
-    "s_winter": "Winter"
+    "s_winter": "Winter",
+    "failTitle": "Solver hat nichts gefunden",
+    "failText": "So arbeitet der Solver: Er probiert viele Zugfolgen gleichzeitig aus und behält nur die vielversprechendsten (Beam-Suche). Grenze: Bei stark durchmischten Stellungen kann er sich verlaufen und nichts finden. Das beweist nicht, dass es keine Lösung gibt.\n\nBitte sortiere die Farben zuerst grob von Hand (Steine gleicher Farbe zusammenbringen) und starte den Solver dann noch einmal."
   }
 }

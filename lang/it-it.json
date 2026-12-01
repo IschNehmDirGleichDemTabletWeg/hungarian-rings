@@ -69,6 +69,8 @@
     "c_turquoise": "Turchese",
     "c_brown": "Marrone",
     "c_gray": "Grigio",
-    "title": "Hungarian Rings"
+    "title": "Hungarian Rings",
+    "failTitle": "Il solutore non ha trovato nulla",
+    "failText": "Come funziona il solutore: prova molte sequenze di mosse insieme e tiene solo le più promettenti (ricerca a fascio). Limite: con una posizione molto mescolata può perdersi e non trovare nulla. Questo non dimostra che non esista una soluzione.\n\nOrdina prima i colori a mano in modo approssimativo (avvicina le sfere dello stesso colore), poi avvia di nuovo il solutore."
   }
 }

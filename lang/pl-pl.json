@@ -69,6 +69,8 @@
     "c_turquoise": "Turkusowy",
     "c_brown": "Brązowy",
     "c_gray": "Szary",
-    "title": "Hungarian Rings"
+    "title": "Hungarian Rings",
+    "failTitle": "Solver nic nie znalazł",
+    "failText": "Jak działa solver: sprawdza naraz wiele ciągów ruchów i zostawia tylko te najbardziej obiecujące (przeszukiwanie wiązkowe). Ograniczenie: przy bardzo wymieszanym ustawieniu może się zgubić i nic nie znaleźć. To nie dowodzi, że rozwiązanie nie istnieje.\n\nNajpierw z grubsza posortuj kolory ręcznie (zbliż kulki tego samego koloru), a potem uruchom solver ponownie."
   }
 }

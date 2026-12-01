@@ -69,6 +69,8 @@
     "s_spring": "Spring",
     "s_summer": "Summer",
     "s_autumn": "Autumn",
-    "s_winter": "Winter"
+    "s_winter": "Winter",
+    "failTitle": "Solver found nothing",
+    "failText": "How the solver works: it tries many move sequences at once and keeps only the most promising ones (beam search). Limit: with a heavily scrambled position it can get lost and find nothing. That does not prove that no solution exists.\n\nPlease sort the colors roughly by hand first (bring beads of the same color together), then start the solver again."
   }
 }

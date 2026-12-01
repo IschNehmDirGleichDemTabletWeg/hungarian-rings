@@ -69,6 +69,8 @@
     "c_turquoise": "Turquesa",
     "c_brown": "Castanho",
     "c_gray": "Cinzento",
-    "title": "Hungarian Rings"
+    "title": "Hungarian Rings",
+    "failTitle": "O solucionador não encontrou nada",
+    "failText": "Como funciona o solucionador: experimenta muitas sequências de movimentos ao mesmo tempo e guarda apenas as mais promissoras (pesquisa em feixe). Limite: numa posição muito misturada pode perder-se e não encontrar nada. Isso não prova que não exista solução.\n\nPrimeiro ordena as cores grosseiramente à mão (junta as bolas da mesma cor) e depois inicia o solucionador outra vez."
   }
 }

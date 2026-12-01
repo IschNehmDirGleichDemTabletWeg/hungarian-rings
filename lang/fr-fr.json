@@ -69,6 +69,8 @@
     "c_turquoise": "Turquoise",
     "c_brown": "Marron",
     "c_gray": "Gris",
-    "title": "Hungarian Rings"
+    "title": "Hungarian Rings",
+    "failTitle": "Le solveur n'a rien trouvé",
+    "failText": "Fonctionnement du solveur : il essaie beaucoup de suites de coups en même temps et ne garde que les plus prometteuses (recherche en faisceau). Limite : avec une position très mélangée, il peut se perdre et ne rien trouver. Cela ne prouve pas qu'il n'existe aucune solution.\n\nTrie d'abord les couleurs grossièrement à la main (rapproche les billes de même couleur), puis relance le solveur."
   }
 }

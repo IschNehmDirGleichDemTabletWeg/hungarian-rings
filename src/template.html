@@ -43,12 +43,12 @@ button.hint{background:var(--acc);border-color:var(--acc);color:#fff}
 header{display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
 .hr{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;position:relative}
 #colorsbtn,#helpbtn,#langbtn{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 6px;font-size:12px;font-weight:600}
-#lb,#lb2,#lb3{display:none;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}
-#lb.open,#lb2.open,#lb3.open{display:flex}
-#lb .box,#lb2 .box,#lb3 .box{position:relative;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:20px 18px 16px;max-width:460px;max-height:85vh;overflow:auto}
-#lb2 p{white-space:pre-line}
-#lb h2,#lb2 h2,#lb3 h2{font-size:18px;margin:0 28px 8px 0}
-#lbx,#lbx2,#lbx3{position:absolute;top:6px;right:6px;flex:none;width:40px;min-height:40px;padding:0;font-size:22px;line-height:1}
+#lb,#lb2,#lb3,#lb4{display:none;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}
+#lb.open,#lb2.open,#lb3.open,#lb4.open{display:flex}
+#lb .box,#lb2 .box,#lb3 .box,#lb4 .box{position:relative;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:20px 18px 16px;max-width:460px;max-height:85vh;overflow:auto}
+#lb2 p,#lb4 p{white-space:pre-line}
+#lb h2,#lb2 h2,#lb3 h2,#lb4 h2{font-size:18px;margin:0 28px 8px 0}
+#lbx,#lbx2,#lbx3,#lbx4{position:absolute;top:6px;right:6px;flex:none;width:40px;min-height:40px;padding:0;font-size:22px;line-height:1}
 .seg{display:flex;gap:6px;margin:4px 0 10px}
 .seg button{min-height:40px;font-size:14px}
 .seg button.sel{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -102,6 +102,7 @@ button#bauen.on{box-shadow:inset 0 3px 6px rgba(90,50,0,.6);filter:brightness(.9
 <div id="colrows"></div>
 <div class="btns2"><button id="colreset" data-i18n="resetBtn"></button><button id="lbok3" class="pri" data-i18n="done"></button></div></div></div>
 <div id="lb2" role="dialog" aria-modal="true"><div class="box"><button id="lbx2" aria-label="X">&times;</button><h2 data-i18n="buildTitle"></h2><p data-i18n="buildText"></p><button id="lbok" class="pri" data-i18n="ok"></button></div></div>
+<div id="lb4" role="dialog" aria-modal="true"><div class="box"><button id="lbx4" aria-label="X">&times;</button><h2 data-i18n="failTitle"></h2><p data-i18n="failText"></p><button id="lbok4" class="pri" data-i18n="ok"></button></div></div>
 <div id="lb" role="dialog" aria-modal="true"><div class="box"><button id="lbx" aria-label="X">&times;</button><h2 data-i18n="helpTitle"></h2><p data-i18n="help"></p><p><a id="readme" href="https://github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings#readme" target="_blank" rel="noopener" data-i18n="helpLink"></a></p></div></div>
 <script type="text/plain" id="wsrc">
 var CM={R:0,K:1,Y:2,B:3},GOALS=__GOALS__,inst=null;
@@ -263,7 +264,7 @@ worker.onmessage=function(ev){
 if(my!==gen)return;var d=ev.data;
 if(d.p){prog={k:"calcN",p:d.p};update();return;}
 solving=false;if(worker){worker.terminate();worker=null;}
-if(d.err||!d.path){failed=true;prog={k:d.err?"calcErr":(target>=0?"notFound":"noSolve")};update();return;}
+if(d.err||!d.path){failed=true;prog={k:d.err?"calcErr":(target>=0?"notFound":"noSolve")};update();if(!d.err&&target>=0)document.getElementById("lb4").className="open";return;}
 var p=expand(d.path);if(isBase)basePlan=p.slice();
 plan=p;pending.forEach(function(m){note(m[0],m[1]);});pending=[];update();
 };
@@ -393,11 +394,14 @@ var lb=document.getElementById("lb"),lb2=document.getElementById("lb2");
 function closeBuild(){lb2.className="";}
 document.getElementById("lbx2").onclick=closeBuild;document.getElementById("lbok").onclick=closeBuild;
 lb2.addEventListener("click",function(e){if(e.target===lb2)closeBuild();});
+var lb4=document.getElementById("lb4");function closeFail(){lb4.className="";}
+document.getElementById("lbx4").onclick=closeFail;document.getElementById("lbok4").onclick=closeFail;
+lb4.addEventListener("click",function(e){if(e.target===lb4)closeFail();});
 function closeHelp(){lb.className="";}
 document.getElementById("helpbtn").onclick=function(e){e.stopPropagation();lb.className="open";};
 document.getElementById("lbx").onclick=closeHelp;
 lb.addEventListener("click",function(e){if(e.target===lb)closeHelp();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeHelp();closeBuild();closeColors();lmenu.className="";gmenu.className="";}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeHelp();closeBuild();closeFail();closeColors();lmenu.className="";gmenu.className="";}});
 function pickLang(){
 var want=null;try{want=localStorage.getItem("hr_lang");}catch(e){}
 var ids=LANGS.map(function(l){return l.id;});

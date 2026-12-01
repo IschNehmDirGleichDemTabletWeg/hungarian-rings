@@ -69,6 +69,8 @@
     "c_turquoise": "Turkoois",
     "c_brown": "Bruin",
     "c_gray": "Grijs",
-    "title": "Hungarian Rings"
+    "title": "Hungarian Rings",
+    "failTitle": "Solver vond niets",
+    "failText": "Zo werkt de solver: hij probeert veel zetreeksen tegelijk en houdt alleen de meest veelbelovende over (bundelzoeken). Beperking: bij een sterk door elkaar gehusselde stand kan hij verdwalen en niets vinden. Dat bewijst niet dat er geen oplossing bestaat.\n\nSorteer eerst de kleuren ruwweg met de hand (breng kralen van dezelfde kleur bij elkaar) en start de solver daarna opnieuw."
   }
 }
