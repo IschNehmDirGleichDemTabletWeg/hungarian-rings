@@ -34,7 +34,15 @@ button.hint{background:var(--acc);border-color:var(--acc);color:#fff}
 #status.ok{color:var(--ok);font-weight:600}
 .small{font-size:13px;color:var(--tx2)}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
-#langbtn{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;font-size:14px;font-weight:600}
+.hr{display:flex;gap:6px;align-items:center}
+#helpbtn,#langbtn{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;font-size:14px;font-weight:600}
+#lb{display:none;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}
+#lb.open{display:flex}
+#lb .box{position:relative;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:20px 18px 16px;max-width:460px;max-height:85vh;overflow:auto}
+#lb h2{font-size:18px;margin:0 28px 8px 0}
+#lbx{position:absolute;top:6px;right:6px;flex:none;width:40px;min-height:40px;padding:0;font-size:22px;line-height:1}
+#goalsel{flex:1;min-width:0;padding:12px 8px;font-size:15px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+#bauen{flex:none;width:96px}
 #langbtn img,#langmenu img{width:24px;height:16px;border-radius:2px;display:block;border:1px solid var(--bd)}
 #langmenu{display:none;position:absolute;right:0;top:100%;z-index:5;list-style:none;margin:2px 0 0;padding:4px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2);min-width:150px}
 #langmenu.open{display:block}
@@ -45,7 +53,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;pos
 </head>
 <body>
 <main>
-<header><h1>Hungarian Rings</h1><div><button id="langbtn" aria-haspopup="listbox"></button><ul id="langmenu" role="listbox"></ul></div></header>
+<header><h1>Hungarian Rings</h1><div class="hr"><button id="helpbtn" data-i18n="helpBtn"></button><button id="langbtn" aria-haspopup="listbox"></button><ul id="langmenu" role="listbox"></ul></div></header>
 <div id="edit">
 <button data-c="R" style="background:#D6455D;color:#fff"></button>
 <button data-c="K" style="background:#1b1b1b;color:#fff"></button>
@@ -55,13 +63,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;pos
 </div>
 <svg id="svg" viewBox="130 670 1030 1230" role="img" aria-label="Hungarian Rings"></svg>
 <div id="status"></div>
-<div class="bar"><button id="undo" data-i18n="undo"></button><button id="reset" data-i18n="reset"></button><button id="shuffle" data-i18n="shuffle"></button><button id="bauen" data-i18n="build"></button></div>
+<div class="bar"><select id="goalsel"></select><button id="bauen" data-i18n="build"></button></div>
 <p class="small" id="count"></p>
-<p class="small" data-i18n="help"></p>
-<p class="small" style="margin:14px 0 4px" data-i18n="goalLabel"></p>
-<select id="goalsel" style="width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)"></select>
+
 <p class="small" style="margin-top:16px"><span data-i18n="source"></span> <a href="https://github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings">github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings</a> (Apache-2.0)</p>
 </main>
+<div id="lb" role="dialog" aria-modal="true"><div class="box"><button id="lbx" aria-label="X">&times;</button><h2 data-i18n="helpTitle"></h2><p data-i18n="help"></p><p><a id="readme" href="https://github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings#readme" target="_blank" rel="noopener" data-i18n="helpLink"></a></p></div></div>
 <script type="text/plain" id="wsrc">
 var CM={R:0,K:1,Y:2,B:3},GOALS=["BKBBBRRRRRRRRRRRKKKKBBBBKKKKKYYYYYYYYY", "BKYYYYYYYYYKKKKKBBBBKKKKRRRRRRRRRRRBBB", "BYBBBRRRRRRRRRRRYYYYBBBBYYYYKKKKKKKKKK", "BYKKKKKKKKKKYYYYBBBBYYYYRRRRRRRRRRRBBB", "KBKKKKKYYYYYYYYYBBBBKKKKBBBRRRRRRRRRRR", "KBRRRRRRRRRRRBBBKKKKBBBBYYYYYYYYYKKKKK", "KRBBBBBBBBRRRRRRKKKKRRRRYYYYYYYYYKKKKK", "KRKKKKKYYYYYYYYYRRRRKKKKRRRRRRBBBBBBBB", "RKRRRRRRBBBBBBBBKKKKRRRRKKKKKYYYYYYYYY", "RKYYYYYYYYYKKKKKRRRRKKKKBBBBBBBBRRRRRR", "RYKKKKKKKKKKYYYYRRRRYYYYBBBBBBBBRRRRRR", "RYRRRRRRBBBBBBBBYYYYRRRRYYYYKKKKKKKKKK", "YBRRRRRRRRRRRBBBYYYYBBBBKKKKKKKKKKYYYY", "YBYYYYKKKKKKKKKKBBBBYYYYBBBRRRRRRRRRRR", "YRBBBBBBBBRRRRRRYYYYRRRRKKKKKKKKKKYYYY", "YRYYYYKKKKKKKKKKRRRRYYYYRRRRRRBBBBBBBB"],inst=null;
 function b64(s){var b=atob(s),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
@@ -82,7 +89,7 @@ postMessage({done:true,path:res});
 </script>
 <script>
 var GL=["BKBBBRRRRRRRRRRRKKKKBBBBKKKKKYYYYYYYYY", "BKYYYYYYYYYKKKKKBBBBKKKKRRRRRRRRRRRBBB", "BYBBBRRRRRRRRRRRYYYYBBBBYYYYKKKKKKKKKK", "BYKKKKKKKKKKYYYYBBBBYYYYRRRRRRRRRRRBBB", "KBKKKKKYYYYYYYYYBBBBKKKKBBBRRRRRRRRRRR", "KBRRRRRRRRRRRBBBKKKKBBBBYYYYYYYYYKKKKK", "KRBBBBBBBBRRRRRRKKKKRRRRYYYYYYYYYKKKKK", "KRKKKKKYYYYYYYYYRRRRKKKKRRRRRRBBBBBBBB", "RKRRRRRRBBBBBBBBKKKKRRRRKKKKKYYYYYYYYY", "RKYYYYYYYYYKKKKKRRRRKKKKBBBBBBBBRRRRRR", "RYKKKKKKKKKKYYYYRRRRYYYYBBBBBBBBRRRRRR", "RYRRRRRRBBBBBBBBYYYYRRRRYYYYKKKKKKKKKK", "YBRRRRRRRRRRRBBBYYYYBBBBKKKKKKKKKKYYYY", "YBYYYYKKKKKKKKKKBBBBYYYYBBBRRRRRRRRRRR", "YRBBBBBBBBRRRRRRYYYYRRRRKKKKKKKKKKYYYY", "YRYYYYKKKKKKKKKKRRRRYYYYRRRRRRBBBBBBBB"],target=0;
-var LANGS=[{"id": "de-de", "code": "DE", "name": "Deutsch", "flag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAZUlEQVR4Xu3UwQ3AIAwDwBiyYadjNHZA/VTqs3QE/4IfvjdSLBMlwszsLPSz8/XhEsuIJRYob7VAakvdxApyIMpfxqRaR7k/lrkW3lE7kMGe7EmtjKd2ICO31L5DjBti3BAj19AP2bsIxCHwrhcAAAAASUVORK5CYII=", "strings": {"title": "Hungarian Rings", "aria": "Hungarian Rings mit zwei Ringen", "undo": "Zurück", "reset": "Neustart", "shuffle": "Mischen", "build": "Bauen", "done": "Fertig", "start": "Start", "hint": "Lösung: {s}", "on": "AN", "off": "AUS", "count": "Schritte bisher: {n}", "help": "Ziel: Jede Farbe bildet eine zusammenhängende Reihe auf einem Ring. ↻ = Uhrzeigersinn, 1 Schritt = jede Kugel rückt eine Position weiter. Bauen: Farbe wählen, Kugeln antippen, dann Fertig. Die Lösung wird danach berechnet (bis ca. 1 Minute).", "goalLabel": "Zielanordnung", "source": "Quelle:", "langLabel": "Sprache", "top": "Oben", "bottom": "Unten", "solved": "Gelöst!", "calc": "rechne…", "calcN": "rechne… {p}/3", "notFound": "nicht gefunden", "noSolve": "keine Lösung", "calcErr": "Rechenfehler", "calcImpossible": "Rechnen nicht möglich", "mismatch": "Es stimmt noch nicht: {list}", "countOk": "Zählung stimmt. Fertig drücken.", "success": "Geschafft: Jede Farbe bildet eine Reihe.", "goalFail": "Für dieses Ziel nichts gefunden. Wähle ein anderes Ziel.", "c_R": "Rot", "c_K": "Schwarz", "c_Y": "Gelb", "c_B": "Blau"}}, {"id": "en-us", "code": "EN", "name": "English", "flag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAFP0lEQVR4Xs2W+09TZxjHn3N6Tjm901poC7KWFooVqGUGmZsOpm4isjRx2WTspgIuURzGLOLlp7ll2ZbFTafLtgS3lU1MUAfV4FaQIYyicWDlWi6tLRTkqlzsvfRdiv/BOCZ8fnlz3rznm+d98n2f58Fezz+5Y8eGpiaL0zlZWLjF4RhvbLyn17/E5bKqqhqzs9clJkovXmyUy2NzXtEZa80AoNdvNDV1Z1saU2HBCwQGCOiD2P/hzvz8jaqkuOvXbn9Utuvx4wWXa/qTU3sAwG5/eOJkYUxM9NDQWH5+1mvbM5lMAgCKivI0upSWvOogwx1ADIAwffEA0dLcJZdLzeYem23MYhnq73eNjU43NHTw+ezBQVdDQ4dG85zNNmY298bFidvbBzGAF7IcN0131+4tSJELA2HAMBrjAUybXiQU8ubnPQDA4VBebwAhxGDgBIF7PAGSZFAU0+32AYBAwJmdfQIAIhHP5Zq68tfptEQxnbEsQewu2LJvX+6lqsaWlu7vzpX29Y189mnlmbOlfD679ODZssO7UlMVh0rPbdqcVli49fTpagA4cuTN3y82jt3uUARViwjhtKaI0GgSpFKROiVhYGA0Lk7MJEmhkKfVKgFAKhWlpyulUpFEIkxRJ0gkQmWiDAAkEqH2eXX7BwcZlN+DGPSaGtu8qUyrVVqtw3Nz7vXr1VNTc3b72Nq1copidnQMKpWymJjo9vYBgYCj0cgtliEAyNCp7ltH9b1NKb5p+l+ZTCbSZSQtLHgCgZAuI2nYOeF0TqSlJXK4VE+PQ61OkCskvb3O+HixTqcacU0CgE6XND3rTtC9kRLPCyIMp9XUYDLdRQg1NVkOl51HCHm9/t1vnUJLHDxwZmHBgxA6XHa+6W8LQshgMBkMJoRQS3NnW8/I02P0QlyubkZhqKu70939oK7ujm1o7MGD8UpDPY/P6uy0VVTUJSev7uqyI4T8gaDJ9G/EWxJhzbW2/DTZ9Ez8IgJ6TY1l6PbHxkbPzMyHw2GRiO92+/z+AJtNEQRjdvYJixXF4VCPHs3jOC4WCyYnZyOmjhWMTi8Uz/Ym+ab9GN2Vurg4r6RkZ+Vv9Tcb7lVc+NhqHS4/+tPPv5Tz+ey9e746dvzt1FRF0b6vt27NeO/9V7/84hIAlB8rqLrS6jp0BMNDYRSm95URPD6bZBI8HpuimBTFFAi4TCYZHc1ls6OWPjlP93k8NkkSHC6FAZAkwaUI9aGSdI0sFAYMp7M6YhsyDygU0tHRKZ8voFBI5+bcMzPzUqmIJInh4QmxWCAQcByOcYpirl4d43CMA4BSKbNahw1/fJ6meAaVOjFRuj0389at+3bbw9zcTKdz4s8bd3Ny1nG4rEpDfVbWGoVCajDUK5WynByd0dgKANtzMzEGw1V/K04THwwjHKczRURxSd62betVqrjaGnNxyU6/P2izPTxaXgAA/daR4ycKORxWX9+IXv/iy9lagmRgAO+8u02jTb65owAnvW6E0+whw6+mYCBUW2vu7LQbjeaBAVdXl/1CxQ0en93a2v39eWPKmoS2th632+v2+Gpq/sEAVq3iX71+R4XjCNE5CT0Fa22+H1oME5H2zvD5AhiGUSym1xNAgFisKL8/iMJhimKGQouhxTBJRuahUDCEMXAFI0gtBhGtnTUS0LO45XIgnNXG//d/pIMhtLTQCXY1Zg2desuGwKOYyxahE2yyuY1OvWWz8kzd/80Py74VnWCXhcl06i0bIipm1bJF6ASb74/M7SuHFWjqb39cOemJ9LLLopVmavHKMvV/YAyFV3qmNTEAAAAASUVORK5CYII=", "strings": {"title": "Hungarian Rings", "aria": "Hungarian Rings with two rings", "undo": "Undo", "reset": "Restart", "shuffle": "Shuffle", "build": "Build", "done": "Done", "start": "Start", "hint": "Solution: {s}", "on": "ON", "off": "OFF", "count": "Moves so far: {n}", "help": "Goal: every color forms one connected row on a ring. ↻ = clockwise, 1 step = every bead moves one position. Build: pick a color, tap beads, then Done. The solution is calculated afterwards (up to about 1 minute).", "goalLabel": "Target arrangement", "source": "Source:", "langLabel": "Language", "top": "Top", "bottom": "Bottom", "solved": "Solved!", "calc": "calculating…", "calcN": "calculating… {p}/3", "notFound": "not found", "noSolve": "no solution", "calcErr": "calculation error", "calcImpossible": "calculation not possible", "mismatch": "Not quite right yet: {list}", "countOk": "Count is correct. Press Done.", "success": "Done: every color forms one row.", "goalFail": "Nothing found for this target. Choose another target.", "c_R": "Red", "c_K": "Black", "c_Y": "Yellow", "c_B": "Blue"}}],LANG=null;
+var LANGS=[{"id": "de-de", "code": "DE", "name": "Deutsch", "flag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAZUlEQVR4Xu3UwQ3AIAwDwBiyYadjNHZA/VTqs3QE/4IfvjdSLBMlwszsLPSz8/XhEsuIJRYob7VAakvdxApyIMpfxqRaR7k/lrkW3lE7kMGe7EmtjKd2ICO31L5DjBti3BAj19AP2bsIxCHwrhcAAAAASUVORK5CYII=", "strings": {"title": "Hungarian Rings", "aria": "Hungarian Rings mit zwei Ringen", "build": "Bauen", "done": "Fertig", "start": "Mischen", "hint": "Lösung: {s}", "on": "AN", "off": "AUS", "count": "Schritte bisher: {n}", "help": "Ziel: Jede Farbe bildet eine zusammenhängende Reihe auf einem Ring. Mit den Pfeilen drehst du die Ringe (↻ = Uhrzeigersinn, 1 Schritt = jede Kugel rückt eine Position weiter). Wähle unten eine Zielanordnung und drücke Mischen. \"Lösung\" zeigt dir den nächsten Zug. Bauen: Farbe wählen, Kugeln antippen, dann Fertig - so baust du dein echtes Spiel nach. Die Lösung wird danach berechnet (bis ca. 1 Minute). Tasten: A/S = oberer Ring, K/L = unterer Ring.", "goalLabel": "Zielanordnung", "source": "Quelle:", "langLabel": "Sprache", "top": "Oben", "bottom": "Unten", "solved": "Gelöst!", "calc": "rechne…", "calcN": "rechne… {p}/3", "notFound": "nicht gefunden", "noSolve": "keine Lösung", "calcErr": "Rechenfehler", "calcImpossible": "Rechnen nicht möglich", "mismatch": "Es stimmt noch nicht: {list}", "countOk": "Zählung stimmt. Fertig drücken.", "success": "Geschafft: Jede Farbe bildet eine Reihe.", "goalFail": "Für dieses Ziel nichts gefunden. Wähle ein anderes Ziel.", "c_R": "Rot", "c_K": "Schwarz", "c_Y": "Gelb", "c_B": "Blau", "helpBtn": "Hilfe", "helpTitle": "Hilfe", "close": "Schließen", "helpLink": "Mehr in der README auf GitHub"}}, {"id": "en-us", "code": "EN", "name": "English", "flag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAFP0lEQVR4Xs2W+09TZxjHn3N6Tjm901poC7KWFooVqGUGmZsOpm4isjRx2WTspgIuURzGLOLlp7ll2ZbFTafLtgS3lU1MUAfV4FaQIYyicWDlWi6tLRTkqlzsvfRdiv/BOCZ8fnlz3rznm+d98n2f58Fezz+5Y8eGpiaL0zlZWLjF4RhvbLyn17/E5bKqqhqzs9clJkovXmyUy2NzXtEZa80AoNdvNDV1Z1saU2HBCwQGCOiD2P/hzvz8jaqkuOvXbn9Utuvx4wWXa/qTU3sAwG5/eOJkYUxM9NDQWH5+1mvbM5lMAgCKivI0upSWvOogwx1ADIAwffEA0dLcJZdLzeYem23MYhnq73eNjU43NHTw+ezBQVdDQ4dG85zNNmY298bFidvbBzGAF7IcN0131+4tSJELA2HAMBrjAUybXiQU8ubnPQDA4VBebwAhxGDgBIF7PAGSZFAU0+32AYBAwJmdfQIAIhHP5Zq68tfptEQxnbEsQewu2LJvX+6lqsaWlu7vzpX29Y189mnlmbOlfD679ODZssO7UlMVh0rPbdqcVli49fTpagA4cuTN3y82jt3uUARViwjhtKaI0GgSpFKROiVhYGA0Lk7MJEmhkKfVKgFAKhWlpyulUpFEIkxRJ0gkQmWiDAAkEqH2eXX7BwcZlN+DGPSaGtu8qUyrVVqtw3Nz7vXr1VNTc3b72Nq1copidnQMKpWymJjo9vYBgYCj0cgtliEAyNCp7ltH9b1NKb5p+l+ZTCbSZSQtLHgCgZAuI2nYOeF0TqSlJXK4VE+PQ61OkCskvb3O+HixTqcacU0CgE6XND3rTtC9kRLPCyIMp9XUYDLdRQg1NVkOl51HCHm9/t1vnUJLHDxwZmHBgxA6XHa+6W8LQshgMBkMJoRQS3NnW8/I02P0QlyubkZhqKu70939oK7ujm1o7MGD8UpDPY/P6uy0VVTUJSev7uqyI4T8gaDJ9G/EWxJhzbW2/DTZ9Ez8IgJ6TY1l6PbHxkbPzMyHw2GRiO92+/z+AJtNEQRjdvYJixXF4VCPHs3jOC4WCyYnZyOmjhWMTi8Uz/Ym+ab9GN2Vurg4r6RkZ+Vv9Tcb7lVc+NhqHS4/+tPPv5Tz+ey9e746dvzt1FRF0b6vt27NeO/9V7/84hIAlB8rqLrS6jp0BMNDYRSm95URPD6bZBI8HpuimBTFFAi4TCYZHc1ls6OWPjlP93k8NkkSHC6FAZAkwaUI9aGSdI0sFAYMp7M6YhsyDygU0tHRKZ8voFBI5+bcMzPzUqmIJInh4QmxWCAQcByOcYpirl4d43CMA4BSKbNahw1/fJ6meAaVOjFRuj0389at+3bbw9zcTKdz4s8bd3Ny1nG4rEpDfVbWGoVCajDUK5WynByd0dgKANtzMzEGw1V/K04THwwjHKczRURxSd62betVqrjaGnNxyU6/P2izPTxaXgAA/daR4ycKORxWX9+IXv/iy9lagmRgAO+8u02jTb65owAnvW6E0+whw6+mYCBUW2vu7LQbjeaBAVdXl/1CxQ0en93a2v39eWPKmoS2th632+v2+Gpq/sEAVq3iX71+R4XjCNE5CT0Fa22+H1oME5H2zvD5AhiGUSym1xNAgFisKL8/iMJhimKGQouhxTBJRuahUDCEMXAFI0gtBhGtnTUS0LO45XIgnNXG//d/pIMhtLTQCXY1Zg2desuGwKOYyxahE2yyuY1OvWWz8kzd/80Py74VnWCXhcl06i0bIipm1bJF6ASb74/M7SuHFWjqb39cOemJ9LLLopVmavHKMvV/YAyFV3qmNTEAAAAASUVORK5CYII=", "strings": {"title": "Hungarian Rings", "aria": "Hungarian Rings with two rings", "build": "Build", "done": "Done", "start": "Shuffle", "hint": "Solution: {s}", "on": "ON", "off": "OFF", "count": "Moves so far: {n}", "help": "Goal: every color forms one connected row on a ring. Turn the rings with the arrows (↻ = clockwise, 1 step = every bead moves one position). Pick a target arrangement at the bottom and press Shuffle. \"Solution\" shows the next move. Build: pick a color, tap beads, then Done - this recreates your real puzzle. The solution is calculated afterwards (up to about 1 minute). Keys: A/S = top ring, K/L = bottom ring.", "goalLabel": "Target arrangement", "source": "Source:", "langLabel": "Language", "top": "Top", "bottom": "Bottom", "solved": "Solved!", "calc": "calculating…", "calcN": "calculating… {p}/3", "notFound": "not found", "noSolve": "no solution", "calcErr": "calculation error", "calcImpossible": "calculation not possible", "mismatch": "Not quite right yet: {list}", "countOk": "Count is correct. Press Done.", "success": "Done: every color forms one row.", "goalFail": "Nothing found for this target. Choose another target.", "c_R": "Red", "c_K": "Black", "c_Y": "Yellow", "c_B": "Blue", "helpBtn": "Help", "helpTitle": "Help", "close": "Close", "helpLink": "More in the README on GitHub"}}],LANG=null;
 function t(k,v){var s=LANG?LANG.strings[k]:undefined;if(s===undefined){var en=LANGS.filter(function(l){return l.id==="en-us";})[0];s=en&&en.strings[k];}if(s===undefined)s=k;if(v)for(var x in v)s=s.split("{"+x+"}").join(v[x]);return s;}
 var DEFAULT_STATE="RRYRRRKYBBBBBBBBKRRKRKKKKRYRRKKYYYYYYK";
 var DEFAULT_PLAN=[["B",17],["T",17],["B",18],["T",1],["B",5],["T",1],["B",18],["T",11],["B",8],["T",4],["B",18],["T",11],["B",7],["T",10],["B",11],["T",19],["B",4],["T",15],["B",1],["T",1],["B",19],["T",19],["B",12]];
@@ -141,7 +148,7 @@ var sg=el("g",{id:"startb"});
 sg.appendChild(el("rect",{x:515,y:1030,width:260,height:100,rx:22,fill:"var(--acc)"}));
 var stt=el("text",{id:"startt",x:645,y:1093,"text-anchor":"middle","font-size":42,"font-weight":600,fill:"#fff"});sg.appendChild(stt);
 sg.style.cursor="pointer";
-sg.addEventListener("click",function(){document.getElementById("shuffle").click();});
+sg.addEventListener("click",function(){doShuffle();});
 svg.appendChild(sg);
 }
 function place(i,slot){bead[i].style.transform="translate("+P[slot][0]+"px,"+P[slot][1]+"px)";}
@@ -229,16 +236,11 @@ mid.textContent=(r==="T"?t("top"):t("bottom"))+" "+(d>0?"↻ ":"↺ ")+n;
 ARW[r+d].setAttribute("class","abtn hint");
 }
 document.querySelectorAll("#edit [data-c]").forEach(function(b){b.onclick=function(){brush=b.dataset.c;update();};});
-document.getElementById("undo").onclick=function(){
-if(busy||!hist.length)return;
-var m=hist.pop();step(m[0],-m[1]);note(m[0],-m[1]);update();
-};
-document.getElementById("reset").onclick=function(){if(busy)return;editMode=false;load(base,basePlan);};
-document.getElementById("shuffle").onclick=function(){
+function doShuffle(){
 if(busy)return;editMode=false;load(base,basePlan);
 for(var i=0;i<40;i++){var r=Math.random()<.5?"T":"B",d=Math.random()<.5?1:-1;step(r,d);note(r,d);}
 hist=[];update();
-};
+}
 function finishEdit(){
 var c=counts();for(var k in NEED)if(c[k]!==NEED[k]){update();return;}
 editMode=false;load(cur(),null);
@@ -273,11 +275,17 @@ lbtn.innerHTML=flagImg(LANG)+"<span>"+LANG.code+"</span>";lbtn.title=t("langLabe
 lmenu.innerHTML="";
 LANGS.forEach(function(l){var li=document.createElement("li");li.setAttribute("role","option");if(l.id===LANG.id)li.className="sel";li.innerHTML=flagImg(l)+"<span></span>";li.lastChild.textContent=l.code+" - "+l.name;
 li.onclick=function(){setLang(l.id);lmenu.className="";};lmenu.appendChild(li);});
-fillGoals();update();
+sel.title=t("goalLabel");fillGoals();update();
 }
 function setLang(id){var l=LANGS.filter(function(x){return x.id===id;})[0];if(!l)return;LANG=l;try{localStorage.setItem("hr_lang",id);}catch(e){}applyLang();}
 lbtn.onclick=function(e){e.stopPropagation();lmenu.className=lmenu.className?"":"open";};
 document.addEventListener("click",function(){lmenu.className="";});
+var lb=document.getElementById("lb");
+function closeHelp(){lb.className="";}
+document.getElementById("helpbtn").onclick=function(e){e.stopPropagation();lb.className="open";};
+document.getElementById("lbx").onclick=closeHelp;
+lb.addEventListener("click",function(e){if(e.target===lb)closeHelp();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeHelp();lmenu.className="";}});
 function pickLang(){
 var want=null;try{want=localStorage.getItem("hr_lang");}catch(e){}
 var ids=LANGS.map(function(l){return l.id;});

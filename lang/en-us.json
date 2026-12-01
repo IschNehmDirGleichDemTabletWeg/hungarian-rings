@@ -4,17 +4,14 @@
   "strings": {
     "title": "Hungarian Rings",
     "aria": "Hungarian Rings with two rings",
-    "undo": "Undo",
-    "reset": "Restart",
-    "shuffle": "Shuffle",
     "build": "Build",
     "done": "Done",
-    "start": "Start",
+    "start": "Shuffle",
     "hint": "Solution: {s}",
     "on": "ON",
     "off": "OFF",
     "count": "Moves so far: {n}",
-    "help": "Goal: every color forms one connected row on a ring. ↻ = clockwise, 1 step = every bead moves one position. Build: pick a color, tap beads, then Done. The solution is calculated afterwards (up to about 1 minute).",
+    "help": "Goal: every color forms one connected row on a ring. Turn the rings with the arrows (↻ = clockwise, 1 step = every bead moves one position). Pick a target arrangement at the bottom and press Shuffle. \"Solution\" shows the next move. Build: pick a color, tap beads, then Done - this recreates your real puzzle. The solution is calculated afterwards (up to about 1 minute). Keys: A/S = top ring, K/L = bottom ring.",
     "goalLabel": "Target arrangement",
     "source": "Source:",
     "langLabel": "Language",
@@ -34,6 +31,10 @@
     "c_R": "Red",
     "c_K": "Black",
     "c_Y": "Yellow",
-    "c_B": "Blue"
+    "c_B": "Blue",
+    "helpBtn": "Help",
+    "helpTitle": "Help",
+    "close": "Close",
+    "helpLink": "More in the README on GitHub"
   }
 }

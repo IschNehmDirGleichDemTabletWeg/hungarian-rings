@@ -4,17 +4,14 @@
   "strings": {
     "title": "Hungarian Rings",
     "aria": "Hungarian Rings mit zwei Ringen",
-    "undo": "Zurück",
-    "reset": "Neustart",
-    "shuffle": "Mischen",
     "build": "Bauen",
     "done": "Fertig",
-    "start": "Start",
+    "start": "Mischen",
     "hint": "Lösung: {s}",
     "on": "AN",
     "off": "AUS",
     "count": "Schritte bisher: {n}",
-    "help": "Ziel: Jede Farbe bildet eine zusammenhängende Reihe auf einem Ring. ↻ = Uhrzeigersinn, 1 Schritt = jede Kugel rückt eine Position weiter. Bauen: Farbe wählen, Kugeln antippen, dann Fertig. Die Lösung wird danach berechnet (bis ca. 1 Minute).",
+    "help": "Ziel: Jede Farbe bildet eine zusammenhängende Reihe auf einem Ring. Mit den Pfeilen drehst du die Ringe (↻ = Uhrzeigersinn, 1 Schritt = jede Kugel rückt eine Position weiter). Wähle unten eine Zielanordnung und drücke Mischen. \"Lösung\" zeigt dir den nächsten Zug. Bauen: Farbe wählen, Kugeln antippen, dann Fertig - so baust du dein echtes Spiel nach. Die Lösung wird danach berechnet (bis ca. 1 Minute). Tasten: A/S = oberer Ring, K/L = unterer Ring.",
     "goalLabel": "Zielanordnung",
     "source": "Quelle:",
     "langLabel": "Sprache",
@@ -34,6 +31,10 @@
     "c_R": "Rot",
     "c_K": "Schwarz",
     "c_Y": "Gelb",
-    "c_B": "Blau"
+    "c_B": "Blau",
+    "helpBtn": "Hilfe",
+    "helpTitle": "Hilfe",
+    "close": "Schließen",
+    "helpLink": "Mehr in der README auf GitHub"
   }
 }

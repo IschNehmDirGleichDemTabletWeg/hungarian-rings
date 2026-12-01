@@ -2,16 +2,18 @@
 
 A browser version of the classic two-ring bead puzzle "Hungarian Rings" (E. Pap / Politoys, 1982). Play it virtually, rebuild your physical puzzle bead by bead, and get the next move suggested by a solver that runs in your browser.
 
+**Play it online: https://ischnehmdirgleichdemtabletweg.github.io/hungarian-rings/**
+
 Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedded as WebAssembly). No server, no dependencies.
 
 ## Features
 
 - Two interlocking rings with 38 beads, turn each ring clockwise or counter-clockwise with the four curved arrow buttons (keyboard: `a` / `s` = top ring, `k` / `l` = bottom ring).
 - **Goal dropdown**: choose one of the 16 possible solved arrangements (every colour forms one contiguous row on a ring). Choosing a goal shows that solved board right away.
-- **Start / Mischen**: shuffles the board from the chosen goal, so the puzzle is always solvable.
+- **Mischen / Shuffle** (button in the upper ring): shuffles the board from the chosen goal, so the puzzle is always solvable.
 - **Lösung (hint) toggle**: shows the next move only, never moves for you. The matching arrow button turns blue. The text shows ring and direction, e.g. "Unten ↺ 3" (bottom ring, counter-clockwise, 3 steps).
 - **Bauen (build mode)**: pick a colour and tap beads to recreate the state of your real puzzle, then press Fertig. A solution is computed for that state.
-- Undo, restart, step counter.
+- Step counter and a **Help** lightbox (top right) with a link to this README.
 - Works on phones (touch) and in light/dark mode.
 - **Multilingual**: language menu (flag + code) top right, German and English included, more languages can be added by dropping files into `lang/` (see "Translating").
 
@@ -37,7 +39,7 @@ Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedd
 
 1. Open `index.html` in a browser (or host it, e.g. GitHub Pages).
 2. Choose a goal arrangement in the dropdown at the bottom.
-3. Press **Start** (or **Mischen**), turn the rings with the arrows.
+3. Press **Mischen** (Shuffle) in the upper ring, then turn the rings with the arrows.
 4. Turn on **Lösung** if you want the next move shown.
 5. To copy a real puzzle: **Bauen**, colour the beads, **Fertig**.
 
@@ -78,6 +80,11 @@ The game supports every language that has a file in `lang/`. To add one (e.g. It
 The start language is the browser language if available (exact match, then same language), otherwise English. The choice is stored in `localStorage`.
 
 ## Changelog
+
+### v1.1
+- Simplified UI: removed Undo, Restart and the extra Shuffle button; the in-board button is now called "Mischen" / "Shuffle".
+- New Help button with lightbox (translated) and link to the README; help text under the board removed.
+- Target dropdown and Build button share one row.
 
 ### v1.0
 - Language menu (top right, flag + code) with German and English.
