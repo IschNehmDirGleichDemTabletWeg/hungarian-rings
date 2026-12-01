@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hungarian Rings</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--tx:#1f1e1b;--tx2:#6b685f;--bd:#d9d5c8;--acc:#1E7FD8;--house:#e9e2cc;--house2:#d8cfb0;--ok:#2e7d32}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b19;--card:#262522;--tx:#f0ede4;--tx2:#a8a498;--bd:#3d3b35;--house:#5a5440;--house2:#6d6650;--ok:#7bc67e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:520px;margin:0 auto;padding:12px 12px 32px}
+h1{font-size:20px;font-weight:600;margin:4px 0 2px}
+svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.bead{transition:transform .13s linear}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.card h2{font-size:13px;font-weight:600;margin:0 0 6px}
+.abtn{cursor:pointer}.abtn .bg{fill:var(--card);stroke:var(--bd);stroke-width:3}.abtn path{stroke:var(--tx);fill:none}.abtn polygon{fill:var(--tx)}.abtn.hint .bg{fill:var(--acc);stroke:var(--acc)}.abtn.hint path{stroke:#fff}.abtn.hint polygon{fill:#fff}#togg{cursor:pointer}
+.btns{display:flex;gap:8px}
+button{flex:1;font:inherit;font-size:15px;padding:12px 6px;min-height:48px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button:active{transform:scale(.97)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.hint{background:var(--acc);border-color:var(--acc);color:#fff}
+.center{display:flex;justify-content:center;margin:8px 0}
+#tog{flex:0 0 auto;min-width:220px;font-weight:600}
+#tog.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{display:flex;gap:6px;margin:10px 0}
+.bar button{font-size:14px;padding:12px 2px}
+#edit{display:none;gap:6px;margin:6px 0}
+#edit button{font-size:14px;padding:10px 2px;font-weight:600;border:3px solid transparent}
+#edit button.sel{border-color:var(--acc)}
+#status{font-size:15px;margin:6px 0;min-height:22px}
+#status.ok{color:var(--ok);font-weight:600}
+.small{font-size:13px;color:var(--tx2)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+#langbtn{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;font-size:14px;font-weight:600}
+#langbtn img,#langmenu img{width:24px;height:16px;border-radius:2px;display:block;border:1px solid var(--bd)}
+#langmenu{display:none;position:absolute;right:0;top:100%;z-index:5;list-style:none;margin:2px 0 0;padding:4px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2);min-width:150px}
+#langmenu.open{display:block}
+#langmenu li{display:flex;align-items:center;gap:8px;padding:10px;border-radius:8px;cursor:pointer;font-size:15px}
+#langmenu li:hover,#langmenu li.sel{background:var(--bg)}
+#bauen.on{background:var(--acc);border-color:var(--acc);color:#fff}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Hungarian Rings</h1><div><button id="langbtn" aria-haspopup="listbox"></button><ul id="langmenu" role="listbox"></ul></div></header>
+<div id="edit">
+<button data-c="R" style="background:#D6455D;color:#fff"></button>
+<button data-c="K" style="background:#1b1b1b;color:#fff"></button>
+<button data-c="Y" style="background:#F2C500;color:#1b1b1b"></button>
+<button data-c="B" style="background:#1E7FD8;color:#fff"></button>
+<button id="done" class="pri" data-i18n="done"></button>
+</div>
+<svg id="svg" viewBox="130 670 1030 1230" role="img" aria-label="Hungarian Rings"></svg>
+<div id="status"></div>
+<div class="bar"><button id="undo" data-i18n="undo"></button><button id="reset" data-i18n="reset"></button><button id="shuffle" data-i18n="shuffle"></button><button id="bauen" data-i18n="build"></button></div>
+<p class="small" id="count"></p>
+<p class="small" data-i18n="help"></p>
+<p class="small" style="margin:14px 0 4px" data-i18n="goalLabel"></p>
+<select id="goalsel" style="width:100%;padding:12px;font-size:16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)"></select>
+<p class="small" style="margin-top:16px"><span data-i18n="source"></span> <a href="https://github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings">github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings</a> (Apache-2.0)</p>
+</main>
+<script type="text/plain" id="wsrc">
+var CM={R:0,K:1,Y:2,B:3},GOALS=__GOALS__,inst=null;
+function b64(s){var b=atob(s),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+onmessage=async function(ev){
+try{
+if(!inst){var r=await WebAssembly.instantiate(b64("__WASM__"),{});inst=r.instance;}
+var x=inst.exports,mem=new Uint8Array(x.memory.buffer),i,j;
+var gp=x.goalPtr(),g=ev.data.g;
+if(g>=0){for(j=0;j<38;j++)mem[gp+j]=CM[GOALS[g][j]];x.setNG(1);}
+else{for(i=0;i<GOALS.length;i++)for(j=0;j<38;j++)mem[gp+i*38+j]=CM[GOALS[i][j]];x.setNG(GOALS.length);}
+var sp=x.startPtr();for(j=0;j<38;j++)mem[sp+j]=CM[ev.data.s[j]];
+var Ws=[30000,60000,100000],res=null;
+for(i=0;i<Ws.length&&!res;i++){postMessage({p:i+1});var ok=x.solve(Ws[i],45);
+if(ok){var n=x.outLenGet(),pp=new Int32Array(x.memory.buffer,x.outPtr(),n),o=[];for(j=0;j<n;j++){var m=pp[j];o.push([(m>>5)?"B":"T",m&31]);}res=o;}}
+postMessage({done:true,path:res});
+}catch(err){postMessage({done:true,err:String(err)});}
+};
+</script>
+<script>
+var GL=__GOALS__,target=0;
+var LANGS=__LANGS__,LANG=null;
+function t(k,v){var s=LANG?LANG.strings[k]:undefined;if(s===undefined){var en=LANGS.filter(function(l){return l.id==="en-us";})[0];s=en&&en.strings[k];}if(s===undefined)s=k;if(v)for(var x in v)s=s.split("{"+x+"}").join(v[x]);return s;}
+var DEFAULT_STATE="RRYRRRKYBBBBBBBBKRRKRKKKKRYRRKKYYYYYYK";
+var DEFAULT_PLAN=[["B",17],["T",17],["B",18],["T",1],["B",5],["T",1],["B",18],["T",11],["B",8],["T",4],["B",18],["T",11],["B",7],["T",10],["B",11],["T",19],["B",4],["T",15],["B",1],["T",1],["B",19],["T",19],["B",12]];
+var NEED={R:11,K:10,Y:9,B:8};
+var RING={T:[0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,1,23,22,21,20],B:[0,19,18,17,16,1,24,25,26,27,28,29,30,31,32,33,34,35,36,37]};
+var P0=[[850,1260],[430,1285],[905,1345],[940,1435],[945,1530],[920,1620],[870,1710],[795,1775],[700,1805],[600,1810],[510,1790],[430,1730],[370,1640],[335,1555],[335,1455],[365,1360],[510,1335],[600,1360],[695,1365],[790,1330],[770,1215],[680,1190],[590,1195],[500,1220],[380,1205],[350,1110],[350,1025],[385,940],[440,865],[515,800],[595,775],[685,775],[775,800],[850,855],[905,920],[940,1010],[945,1105],[920,1195]];
+var P=P0.map(function(p){return [1290-p[0],2590-p[1]];});
+var COL={R:"#D6455D",K:"#1b1b1b",Y:"#F2C500",B:"#1E7FD8"};
+var NS="http://www.w3.org/2000/svg";
+var svg=document.getElementById("svg");
+var ARW={},togR,togT;
+var bead=[],beadAt=[],col=[],hist=[],plan=null,base=DEFAULT_STATE,basePlan=null,busy=false,showHint=false;
+var editMode=false,brush="R",msg="",solving=false,failed=false,worker=null,gen=0,pending=[],prog={k:"calc"};
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+function build(){
+var h=el("g",{});
+h.appendChild(el("rect",{x:270,y:695,width:750,height:1195,rx:375,fill:"var(--house)",stroke:"var(--house2)","stroke-width":6}));
+h.appendChild(el("circle",{cx:645,cy:1605,r:235,fill:"var(--house2)"}));
+h.appendChild(el("circle",{cx:645,cy:1080,r:250,fill:"var(--house2)"}));
+h.appendChild(el("circle",{cx:645,cy:1080,r:175,fill:"var(--bg)"}));
+h.appendChild(el("ellipse",{cx:650,cy:1315,rx:210,ry:42,fill:"var(--house2)"}));
+svg.appendChild(h);
+for(var i=0;i<38;i++){
+(function(i){
+var g=el("g",{"class":"bead"});
+g.appendChild(el("circle",{r:45,fill:"#888",stroke:"rgba(255,255,255,.35)","stroke-width":3}));
+g.appendChild(el("circle",{cx:-14,cy:-16,r:11,fill:"rgba(255,255,255,.28)"}));
+g.addEventListener("click",function(){if(editMode){col[i]=brush;bead[i].firstChild.setAttribute("fill",COL[brush]);cancelSolve();plan=null;failed=false;update();}});
+svg.appendChild(g);bead.push(g);
+})(i);
+}
+var t=el("text",{id:"mid",x:645,y:1530,"text-anchor":"middle","font-size":40,"font-weight":600,fill:"var(--tx)"});svg.appendChild(t);
+function arrow(cx,cy,dir,r){
+var g=el("g",{"class":"abtn"}),s=el("g",{});
+if(dir<0)s.setAttribute("transform","translate("+(2*cx)+",0) scale(-1,1)");
+s.appendChild(el("circle",{"class":"bg",cx:cx,cy:cy,r:66}));
+var R=34,a0=-50*Math.PI/180,a1=230*Math.PI/180;
+var x0=cx+R*Math.cos(a0),y0=cy+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);
+s.appendChild(el("path",{d:"M"+x0+" "+y0+" A"+R+" "+R+" 0 1 1 "+x1+" "+y1,"stroke-width":11,"stroke-linecap":"round"}));
+var tx=-Math.sin(a1),ty=Math.cos(a1),nx=Math.cos(a1),ny=Math.sin(a1);
+var tip=[x1+tx*22,y1+ty*22],p1=[x1+nx*15,y1+ny*15],p2=[x1-nx*15,y1-ny*15];
+s.appendChild(el("polygon",{points:tip.join(",")+" "+p1.join(",")+" "+p2.join(",")}));
+g.appendChild(s);
+g.addEventListener("click",function(){move(r,dir,1);});
+svg.appendChild(g);return g;
+}
+ARW["T-1"]=arrow(200,1080,-1,"T");ARW["T1"]=arrow(1090,1080,1,"T");
+ARW["B-1"]=arrow(200,1605,-1,"B");ARW["B1"]=arrow(1090,1605,1,"B");
+var tg=el("g",{id:"togg"});
+togR=el("rect",{x:515,y:1555,width:260,height:100,rx:22,fill:"var(--card)",stroke:"var(--bd)","stroke-width":3});
+togT=el("text",{x:645,y:1618,"text-anchor":"middle","font-size":42,"font-weight":600,fill:"var(--tx)"});
+tg.appendChild(togR);tg.appendChild(togT);
+tg.addEventListener("click",function(){showHint=!showHint;failed=false;update();});
+svg.appendChild(tg);
+var sg=el("g",{id:"startb"});
+sg.appendChild(el("rect",{x:515,y:1030,width:260,height:100,rx:22,fill:"var(--acc)"}));
+var stt=el("text",{id:"startt",x:645,y:1093,"text-anchor":"middle","font-size":42,"font-weight":600,fill:"#fff"});sg.appendChild(stt);
+sg.style.cursor="pointer";
+sg.addEventListener("click",function(){document.getElementById("shuffle").click();});
+svg.appendChild(sg);
+}
+function place(i,slot){bead[i].style.transform="translate("+P[slot][0]+"px,"+P[slot][1]+"px)";}
+function expand(path){
+var p=[];
+path.forEach(function(m){var k=m[1],i;
+if(k<=10){for(i=0;i<k;i++)p.push([m[0],1]);}else{for(i=0;i<20-k;i++)p.push([m[0],-1]);}});
+return p;
+}
+function note(r,d){
+if(plan===null){if(solving)pending.push([r,d]);return;}
+if(plan.length&&plan[0][0]===r&&plan[0][1]===d)plan.shift();else plan.unshift([r,-d]);
+}
+function load(s,bp){
+cancelSolve();failed=false;msg="";
+beadAt=[];col=[];
+for(var i=0;i<38;i++){beadAt[i]=i;col[i]=s[i];
+bead[i].firstChild.setAttribute("fill",COL[s[i]]);place(i,i);}
+base=s;basePlan=bp;hist=[];plan=(bp&&target<0)?bp.slice():null;update();
+}
+function cur(){var s="";for(var i=0;i<38;i++)s+=col[beadAt[i]];return s;}
+function step(r,d){
+var c=RING[r],nb=beadAt.slice();
+for(var j=0;j<20;j++){nb[c[(j+d+20)%20]]=beadAt[c[j]];}
+beadAt=nb;
+for(var s=0;s<38;s++)place(beadAt[s],s);
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+async function move(r,d,n){
+if(busy)return;busy=true;
+for(var i=0;i<n;i++){step(r,d);hist.push([r,d]);note(r,d);update();await sleep(150);}
+busy=false;update();
+}
+function contiguous(s,c){
+var total=0,i;for(i=0;i<38;i++)if(s[i]===c)total++;
+for(var k in RING){var cy=RING[k],cnt=0,runs=0;
+for(i=0;i<20;i++){if(s[cy[i]]===c){cnt++;if(s[cy[(i+19)%20]]!==c)runs++;}}
+if(cnt===total&&runs===1)return true;}
+return false;
+}
+function isGoal(s){return target>=0?s===GL[target]:solved(s);}
+function solved(s){return "RKYB".split("").every(function(c){return contiguous(s,c);});}
+function counts(){var c={R:0,K:0,Y:0,B:0};for(var i=0;i<38;i++)c[col[i]]++;return c;}
+function cancelSolve(){gen++;if(worker){worker.terminate();worker=null;}solving=false;pending=[];}
+function startSolve(){
+solving=true;pending=[];prog={k:"calcN",p:1};var my=++gen;
+var snap=cur(),isBase=(target<0&&hist.length===0&&snap===base);
+try{
+var src=document.getElementById("wsrc").textContent;
+worker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));
+}catch(e){solving=false;failed=true;prog={k:"calcImpossible"};update();return;}
+worker.onmessage=function(ev){
+if(my!==gen)return;var d=ev.data;
+if(d.p){prog={k:"calcN",p:d.p};update();return;}
+solving=false;if(worker){worker.terminate();worker=null;}
+if(d.err||!d.path){failed=true;prog={k:d.err?"calcErr":(target>=0?"notFound":"noSolve")};update();return;}
+var p=expand(d.path);if(isBase)basePlan=p.slice();
+plan=p;pending.forEach(function(m){note(m[0],m[1]);});pending=[];update();
+};
+worker.onerror=function(){if(my!==gen)return;solving=false;failed=true;prog={k:"calcErr"};update();};
+worker.postMessage({s:snap,g:target});
+}
+function progText(){return t(prog.k,{p:prog.p});}
+function update(){
+var s=cur(),st=document.getElementById("status"),ok=isGoal(s);
+var c=counts(),bad=[];
+for(var k in NEED)if(c[k]!==NEED[k])bad.push(t("c_"+k)+" "+c[k]+"/"+NEED[k]);
+if(editMode){st.textContent=bad.length?t("mismatch",{list:bad.join(", ")}):t("countOk");st.className="";}
+else{st.textContent=ok?t("success"):(failed&&target>=0&&!editMode?t("goalFail"):msg);st.className=ok?"ok":"";}
+document.getElementById("count").textContent=t("count",{n:hist.length});
+togR.setAttribute("fill",showHint?"var(--acc)":"var(--card)");togT.textContent=t("hint",{s:t(showHint?"on":"off")});togT.setAttribute("fill",showHint?"#fff":"var(--tx)");
+document.getElementById("edit").style.display=editMode?"flex":"none";
+document.getElementById("bauen").className=editMode?"on":"";
+document.querySelectorAll("#edit [data-c]").forEach(function(b){var cc=b.dataset.c;b.textContent=c[cc]+"/"+NEED[cc];b.className=(cc===brush)?"sel":"";});
+for(var ak in ARW)ARW[ak].setAttribute("class","abtn");
+var mid=document.getElementById("mid");
+if(!showHint||editMode){mid.textContent="";return;}
+if(plan===null){
+if(!solving&&!failed&&bad.length===0){startSolve();}
+mid.textContent=(failed||solving)?progText():t("calc");return;}
+if(ok||!plan.length){mid.textContent=t("solved");return;}
+var r=plan[0][0],d=plan[0][1],n=1;
+while(n<plan.length&&plan[n][0]===r&&plan[n][1]===d)n++;
+mid.textContent=(r==="T"?t("top"):t("bottom"))+" "+(d>0?"↻ ":"↺ ")+n;
+ARW[r+d].setAttribute("class","abtn hint");
+}
+document.querySelectorAll("#edit [data-c]").forEach(function(b){b.onclick=function(){brush=b.dataset.c;update();};});
+document.getElementById("undo").onclick=function(){
+if(busy||!hist.length)return;
+var m=hist.pop();step(m[0],-m[1]);note(m[0],-m[1]);update();
+};
+document.getElementById("reset").onclick=function(){if(busy)return;editMode=false;load(base,basePlan);};
+document.getElementById("shuffle").onclick=function(){
+if(busy)return;editMode=false;load(base,basePlan);
+for(var i=0;i<40;i++){var r=Math.random()<.5?"T":"B",d=Math.random()<.5?1:-1;step(r,d);note(r,d);}
+hist=[];update();
+};
+function finishEdit(){
+var c=counts();for(var k in NEED)if(c[k]!==NEED[k]){update();return;}
+editMode=false;load(cur(),null);
+}
+document.getElementById("done").onclick=finishEdit;
+document.getElementById("bauen").onclick=function(){
+if(busy)return;
+if(editMode){finishEdit();return;}
+editMode=true;cancelSolve();plan=null;failed=false;update();
+};
+document.addEventListener("keydown",function(e){
+var map={a:["T",-1],s:["T",1],k:["B",-1],l:["B",1]};
+if(map[e.key]&&!editMode)move(map[e.key][0],map[e.key][1],1);
+});
+var EM={R:"\uD83D\uDD34",K:"\u26AB",Y:"\uD83D\uDFE1",B:"\uD83D\uDD35"};
+function runs(s,cy){var a=cy.map(function(i){return s[i];}),n=a.length,st=0,i,o="";
+for(i=0;i<n;i++)if(a[i]!==a[(i+n-1)%n]){st=i;break;}
+for(i=0;i<n;i++){var c=a[(st+i)%n];if(c!==a[(st+i+n-1)%n])o+=EM[c];}return o;}
+var sel=document.getElementById("goalsel");
+GL.forEach(function(g,i){sel.appendChild(new Option((i+1)+": "+t("top")+" "+runs(g,RING.T)+" \u00B7 "+t("bottom")+" "+runs(g,RING.B),String(i)));});
+function applyTarget(){editMode=false;if(target>=0)load(GL[target],null);else load(DEFAULT_STATE,expand(DEFAULT_PLAN));}
+sel.onchange=function(){if(busy){sel.value=String(target);return;}target=parseInt(sel.value,10);try{localStorage.setItem("kg_target",String(target));}catch(e){}applyTarget();};
+try{var sv=parseInt(localStorage.getItem("kg_target"),10);if(sv>=0&&sv<GL.length){target=sv;sel.value=String(sv);}}catch(e){}
+function fillGoals(){var cur=sel.value;sel.innerHTML="";GL.forEach(function(g,i){sel.appendChild(new Option((i+1)+": "+t("top")+" "+runs(g,RING.T)+" \u00B7 "+t("bottom")+" "+runs(g,RING.B),String(i)));});sel.value=cur||String(target);}
+var lbtn=document.getElementById("langbtn"),lmenu=document.getElementById("langmenu");
+function flagImg(l){return l.flag?'<img alt="" src="'+l.flag+'">':"";}
+function applyLang(){
+document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t(e.dataset.i18n);});
+var s=document.getElementById("startt");if(s)s.textContent=t("start");
+svg.setAttribute("aria-label",t("aria"));document.title=t("title");document.documentElement.lang=LANG.id.split("-")[0];
+lbtn.innerHTML=flagImg(LANG)+"<span>"+LANG.code+"</span>";lbtn.title=t("langLabel");
+lmenu.innerHTML="";
+LANGS.forEach(function(l){var li=document.createElement("li");li.setAttribute("role","option");if(l.id===LANG.id)li.className="sel";li.innerHTML=flagImg(l)+"<span></span>";li.lastChild.textContent=l.code+" - "+l.name;
+li.onclick=function(){setLang(l.id);lmenu.className="";};lmenu.appendChild(li);});
+fillGoals();update();
+}
+function setLang(id){var l=LANGS.filter(function(x){return x.id===id;})[0];if(!l)return;LANG=l;try{localStorage.setItem("hr_lang",id);}catch(e){}applyLang();}
+lbtn.onclick=function(e){e.stopPropagation();lmenu.className=lmenu.className?"":"open";};
+document.addEventListener("click",function(){lmenu.className="";});
+function pickLang(){
+var want=null;try{want=localStorage.getItem("hr_lang");}catch(e){}
+var ids=LANGS.map(function(l){return l.id;});
+if(want&&ids.indexOf(want)>=0)return want;
+var nl=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en-us"]);
+for(var i=0;i<nl.length;i++){var x=String(nl[i]).toLowerCase();if(ids.indexOf(x)>=0)return x;
+for(var j=0;j<ids.length;j++)if(ids[j].split("-")[0]===x.split("-")[0])return ids[j];}
+return ids.indexOf("en-us")>=0?"en-us":ids[0];
+}
+build();applyTarget();setLang(pickLang());
+</script>
+</body>
+</html>

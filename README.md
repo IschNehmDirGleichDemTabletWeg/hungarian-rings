@@ -1,0 +1,99 @@
+# Hungarian Rings
+
+A browser version of the classic two-ring bead puzzle "Hungarian Rings" (E. Pap / Politoys, 1982). Play it virtually, rebuild your physical puzzle bead by bead, and get the next move suggested by a solver that runs in your browser.
+
+Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedded as WebAssembly). No server, no dependencies.
+
+## Features
+
+- Two interlocking rings with 38 beads, turn each ring clockwise or counter-clockwise with the four curved arrow buttons (keyboard: `a` / `s` = top ring, `k` / `l` = bottom ring).
+- **Goal dropdown**: choose one of the 16 possible solved arrangements (every colour forms one contiguous row on a ring). Choosing a goal shows that solved board right away.
+- **Start / Mischen**: shuffles the board from the chosen goal, so the puzzle is always solvable.
+- **Lösung (hint) toggle**: shows the next move only, never moves for you. The matching arrow button turns blue. The text shows ring and direction, e.g. "Unten ↺ 3" (bottom ring, counter-clockwise, 3 steps).
+- **Bauen (build mode)**: pick a colour and tap beads to recreate the state of your real puzzle, then press Fertig. A solution is computed for that state.
+- Undo, restart, step counter.
+- Works on phones (touch) and in light/dark mode.
+- **Multilingual**: language menu (flag + code) top right, German and English included, more languages can be added by dropping files into `lang/` (see "Translating").
+
+## Puzzle model
+
+- 38 slots, two rings of 20 slots each, sharing 2 junction slots.
+- Colours: red 11, black 10, yellow 9, blue 8 (as counted on the author's copy).
+- Slot indices: JL=0, JR=1, O1..O14=2..15, U1..U4=16..19, L1..L4=20..23, P1..P14=24..37.
+- Top ring cycle: `[0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,1,23,22,21,20]`
+- Bottom ring cycle: `[0,19,18,17,16,1,24,25,26,27,28,29,30,31,32,33,34,35,36,37]`
+- One step moves every bead of a ring one position along its cycle (positive = clockwise).
+- Goal: every colour is one contiguous arc of one ring. There are 16 exact goal states.
+
+## Solver
+
+- Beam search with a Hamming-distance heuristic, written in C and compiled to WebAssembly (clang, wasm32, freestanding), embedded as base64 in `index.html`.
+- Runs in a Web Worker created from a Blob, so the UI stays responsive.
+- Tries beam widths 30000, 60000, 100000 in turn. Typical solve time is seconds, worst cases up to about a minute.
+- Known limitation: with a fixed single goal the beam search does not always find a path (in one test from one start state only 5 of 16 goals were solved). Then the game shows a message. Choose another goal.
+- Hint plan: a list of single steps `[ring, +1/-1]`. If the player plays the suggested step it is removed, otherwise the inverse step is prepended.
+
+## Usage
+
+1. Open `index.html` in a browser (or host it, e.g. GitHub Pages).
+2. Choose a goal arrangement in the dropdown at the bottom.
+3. Press **Start** (or **Mischen**), turn the rings with the arrows.
+4. Turn on **Lösung** if you want the next move shown.
+5. To copy a real puzzle: **Bauen**, colour the beads, **Fertig**.
+
+## Notes
+
+- Beads rendered as SVG, coordinates rotated 180 degrees (hole ring on top, matching the physical puzzle photo orientation used during development).
+- The preferred goal is stored in `localStorage` (if the browser allows it).
+
+## Background
+
+Hungarian Rings was patented as a puzzle in the 1980s by Ernő Pap, sold by Politoys in 1982; a similar two-ring idea appears in an 1892 patent by Churchill. Standard sets usually have 9/9/10/10 beads per colour, the author's copy was counted differently.
+
+## Repository layout
+
+- `index.html` - the finished game (generated, open it directly)
+- `src/template.html` - game source with placeholders for goals, solver and languages
+- `lang/` - one `<id>.json` and one `<id>.png` flag per language, e.g. `de-de.json` / `de-de.png`
+- `build.py` - builds `index.html` from the template, the solver and all languages in `lang/` (`python3 build.py`)
+- `solver/wasm/beam.c` - beam search solver in C, `beam.wasm` is the compiled version embedded in the game
+- `solver/wasm/test*.js` - Node tests for the wasm solver
+- `solver/tools/` - earlier analysis tools (Python model, meet-in-the-middle and beam search in C++, goal list)
+
+Compile example (tested for the C source, flags may need tuning):
+
+```
+clang --target=wasm32 -O3 -nostdlib -ffreestanding -fno-builtin -Wl,--no-entry -Wl,--export-all -Wl,--initial-memory=268435456 -o beam.wasm beam.c
+```
+
+## Translating
+
+The game supports every language that has a file in `lang/`. To add one (e.g. Italian):
+
+1. Copy `lang/en-us.json` to `lang/it-it.json` (lowercase `language-REGION`, same name as the flag file).
+2. Set `"code"` (short code shown in the menu, e.g. `IT`), `"name"` (language name in that language) and translate every value in `"strings"`. Keep placeholders like `{n}`, `{s}`, `{p}`, `{list}` unchanged. Missing keys fall back to English.
+3. Add the flag as `lang/it-it.png`: **PNG, 48 x 32 px (3:2)**. Without a flag file only the code is shown.
+4. Run `python3 build.py`. The new language appears in the menu automatically.
+
+The start language is the browser language if available (exact match, then same language), otherwise English. The choice is stored in `localStorage`.
+
+## Changelog
+
+### v1.0
+- Language menu (top right, flag + code) with German and English.
+- Translations as separate files in `lang/` (`<id>.json` + `<id>.png` flag), embedded by `build.py`, community can add more languages.
+- Footer text and "target arrangement" labels are translated too.
+
+### v0.9
+- Playable two-ring puzzle with solution hint (next move only), build mode, shuffle, undo.
+- In-browser solver (C compiled to WebAssembly, Web Worker).
+- Target arrangement dropdown (16 solved states), Start button, Apache-2.0 license.
+
+## License
+
+Apache License 2.0, see `LICENSE`. When you use, copy or modify this project, keep the `NOTICE` file and name this repository as the source:
+https://github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings
+
+## Credits
+
+Built in conversation with Claude (Anthropic).
