@@ -47,6 +47,8 @@ header{display:flex;flex-direction:column;align-items:center;gap:2px;position:re
 #lb.open,#lb2.open,#lb3.open,#lb4.open{display:flex}
 #lb .box,#lb2 .box,#lb3 .box,#lb4 .box{position:relative;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:20px 18px 16px;max-width:460px;max-height:85vh;overflow:auto}
 #lb2 p,#lb4 p{white-space:pre-line}
+#rstwrap{text-align:center;margin:14px 0 6px}
+button#rst{min-height:0;width:auto;flex:none;padding:5px 16px;font-size:12px;border-radius:999px}
 #lb h2,#lb2 h2,#lb3 h2,#lb4 h2{font-size:18px;margin:0 28px 8px 0}
 #lbx,#lbx2,#lbx3,#lbx4{position:absolute;top:6px;right:6px;flex:none;width:40px;min-height:40px;padding:0;font-size:22px;line-height:1}
 .seg{display:flex;gap:6px;margin:4px 0 10px}
@@ -70,7 +72,7 @@ header{display:flex;flex-direction:column;align-items:center;gap:2px;position:re
 #langmenu.open{display:block}
 #langmenu li{display:flex;align-items:center;gap:8px;padding:10px;border-radius:8px;cursor:pointer;font-size:15px}
 #langmenu li:hover,#langmenu li.sel{background:var(--bg)}
-button#done,button#bauen{background:radial-gradient(ellipse at 22% 18%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 55%),linear-gradient(125deg,#ffc0df 0%,#bcdaff 24%,#c2f9dc 46%,#ffe9af 66%,#e6c0ff 86%,#b9d8ff 100%);border:1px solid #aaa2c0;color:#3f3a52;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.85);box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -3px 5px rgba(130,120,170,.35),0 2px 5px rgba(0,0,0,.3)}
+button#done,button#bauen,button#rst{background:radial-gradient(ellipse at 22% 18%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 55%),linear-gradient(125deg,#ffc0df 0%,#bcdaff 24%,#c2f9dc 46%,#ffe9af 66%,#e6c0ff 86%,#b9d8ff 100%);border:1px solid #aaa2c0;color:#3f3a52;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.85);box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -3px 5px rgba(130,120,170,.35),0 2px 5px rgba(0,0,0,.3)}
 button#done:hover,button#bauen:hover{filter:brightness(1.06)}
 button#bauen.on{box-shadow:inset 0 3px 6px rgba(90,50,0,.6);filter:brightness(.93)}
 #edit button[data-c="K"]:not(.sel){border-color:rgba(255,255,255,.35)}
@@ -90,6 +92,7 @@ button#bauen.on{box-shadow:inset 0 3px 6px rgba(90,50,0,.6);filter:brightness(.9
 <div id="status"></div>
 <div class="bar"><div id="goalwrap"><button id="goalsel" aria-haspopup="listbox"></button><ul id="goalmenu" role="listbox"></ul></div><button id="bauen" data-i18n="build"></button></div>
 <p class="small" id="count"></p>
+<div id="rstwrap"><button id="rst" data-i18n-title="resetTip" aria-label="Reset">&#8634; <span data-i18n="resetAll"></span></button></div>
 
 <p class="small" style="margin-top:16px"><span data-i18n="source"></span> <a href="https://github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings">github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings</a> (Apache-2.0)</p>
 </main>
@@ -299,7 +302,7 @@ document.querySelectorAll("#edit [data-c]").forEach(function(b){b.onclick=functi
 function doShuffle(){
 if(busy)return;editMode=false;load(base,basePlan);
 for(var i=0;i<40;i++){var r=Math.random()<.5?"T":"B",d=Math.random()<.5?1:-1;step(r,d);note(r,d);}
-hist=[];update();
+hist=[];if(target>=0){cancelSolve();plan=null;failed=false;}update();
 }
 function finishEdit(){
 var c=counts();for(var k in NEED)if(c[k]!==NEED[k]){update();return;}
@@ -369,7 +372,7 @@ document.querySelectorAll("#soundseg [data-snd]").forEach(function(b){b.classNam
 var lbtn=document.getElementById("langbtn"),lmenu=document.getElementById("langmenu");
 function flagImg(l){return l.flag?'<img alt="" src="'+l.flag+'">':"";}
 function applyLang(){
-document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t(e.dataset.i18n);});
+document.querySelectorAll("[data-i18n]").forEach(function(e){e.textContent=t(e.dataset.i18n);});document.querySelectorAll("[data-i18n-title]").forEach(function(e){var x=t(e.dataset.i18nTitle);e.title=x;e.setAttribute("aria-label",x);});
 var s=document.getElementById("startt");if(s)s.textContent=t("start");
 svg.setAttribute("aria-label",t("aria"));document.title=t("title");document.documentElement.lang=LANG.id.split("-")[0];
 lbtn.innerHTML=flagImg(LANG)+"<span>"+LANG.code+"</span>";lbtn.title=t("langLabel");
@@ -394,6 +397,7 @@ var lb=document.getElementById("lb"),lb2=document.getElementById("lb2");
 function closeBuild(){lb2.className="";}
 document.getElementById("lbx2").onclick=closeBuild;document.getElementById("lbok").onclick=closeBuild;
 lb2.addEventListener("click",function(e){if(e.target===lb2)closeBuild();});
+document.getElementById("rst").onclick=function(){try{["hr_theme","hr_colors","hr_sound","hr_lang","kg_target"].forEach(function(k){localStorage.removeItem(k);});}catch(e){}location.href=location.pathname+"?r="+Date.now();};
 var lb4=document.getElementById("lb4");function closeFail(){lb4.className="";}
 document.getElementById("lbx4").onclick=closeFail;document.getElementById("lbok4").onclick=closeFail;
 lb4.addEventListener("click",function(e){if(e.target===lb4)closeFail();});

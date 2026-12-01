@@ -71,6 +71,8 @@
     "c_gray": "Šedá",
     "title": "Hungarian Rings",
     "failTitle": "Řešitel nic nenašel",
-    "failText": "Jak řešitel funguje: zkouší najednou mnoho posloupností tahů a ponechá jen ty nejslibnější (paprskové hledání). Omezení: u silně zamíchané pozice se může ztratit a nic nenajít. To nedokazuje, že řešení neexistuje.\n\nNejdřív prosím hrubě seřaďte barvy rukou (spojte korálky stejné barvy k sobě) a pak řešitele spusťte znovu."
+    "failText": "Jak řešitel funguje: zkouší najednou mnoho posloupností tahů a ponechá jen ty nejslibnější (paprskové hledání). Omezení: u silně zamíchané pozice se může ztratit a nic nenajít. To nedokazuje, že řešení neexistuje.\n\nNejdřív prosím hrubě seřaďte barvy rukou (spojte korálky stejné barvy k sobě) a pak řešitele spusťte znovu.",
+    "resetAll": "Reset",
+    "resetTip": "Obnovit všechna nastavení a znovu načíst"
   }
 }

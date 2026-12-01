@@ -71,6 +71,8 @@
     "c_gray": "Griza",
     "title": "Hungarian Rings",
     "failTitle": "La solvilo trovis nenion",
-    "failText": "Kiel la solvilo funkcias: ĝi provas multajn movsekvencojn samtempe kaj konservas nur la plej promesplenajn (trabunda serĉado). Limo: ĉe forte miksita pozicio ĝi povas perdiĝi kaj trovi nenion. Tio ne pruvas, ke solvo ne ekzistas.\n\nBonvolu unue krude ordigi la kolorojn mane (kunigu bidojn de sama koloro), poste startigu la solvilon denove."
+    "failText": "Kiel la solvilo funkcias: ĝi provas multajn movsekvencojn samtempe kaj konservas nur la plej promesplenajn (trabunda serĉado). Limo: ĉe forte miksita pozicio ĝi povas perdiĝi kaj trovi nenion. Tio ne pruvas, ke solvo ne ekzistas.\n\nBonvolu unue krude ordigi la kolorojn mane (kunigu bidojn de sama koloro), poste startigu la solvilon denove.",
+    "resetAll": "Rekomenci",
+    "resetTip": "Restarigi ĉiujn agordojn kaj reŝargi"
   }
 }

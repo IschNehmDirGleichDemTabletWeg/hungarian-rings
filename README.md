@@ -6,6 +6,8 @@ A browser version of the classic two-ring bead puzzle "Hungarian Rings" (E. Pap 
 
 Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedded as WebAssembly). No server, no dependencies.
 
+<img width="357" height="482" alt="grafik" src="https://github.com/user-attachments/assets/2e4fcb8a-c4f4-4bab-b2dd-ba7087d2c9d7" />
+
 ## Features
 
 - Two interlocking rings with 38 beads, turn each ring clockwise or counter-clockwise with the four curved arrow buttons (keyboard: `a` / `s` = top ring, `k` / `l` = bottom ring).
@@ -34,6 +36,7 @@ Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedd
 - Runs in a Web Worker created from a Blob, so the UI stays responsive.
 - Tries beam widths 30000, 60000, 100000 in turn. Typical solve time is seconds, worst cases up to about a minute.
 - Known limitation: with a fixed single goal the beam search does not always find a path (in one test from one start state only 5 of 16 goals were solved). Then the game shows a message. Choose another goal.
+- A small pearl "Reset" button at the bottom clears all saved settings (language, colors, theme, sound, goal) and reloads the page fresh.
 - When the solver finds nothing, a dialog (translated in every language) explains briefly how the solver works and its limits, and asks the player to first sort the colors roughly by hand (bring beads of the same color together) and then start the solver again.
 - Hint plan: a list of single steps `[ring, +1/-1]`. If the player plays the suggested step it is removed, otherwise the inverse step is prepended.
 

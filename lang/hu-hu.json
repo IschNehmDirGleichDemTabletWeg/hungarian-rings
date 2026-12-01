@@ -71,6 +71,8 @@
     "c_gray": "Szürke",
     "title": "Hungarian Rings",
     "failTitle": "A megoldó nem talált semmit",
-    "failText": "A megoldó így működik: egyszerre sok lépéssorozatot kipróbál, és csak a legígéretesebbeket tartja meg (nyalábkeresés). Korlát: erősen összekevert állásnál eltévedhet, és nem talál semmit. Ez nem bizonyítja, hogy nincs megoldás.\n\nKérlek, először rendezd kézzel nagyjából a színeket (az azonos színű gyöngyöket hozd egymás mellé), majd indítsd el újra a megoldót."
+    "failText": "A megoldó így működik: egyszerre sok lépéssorozatot kipróbál, és csak a legígéretesebbeket tartja meg (nyalábkeresés). Korlát: erősen összekevert állásnál eltévedhet, és nem talál semmit. Ez nem bizonyítja, hogy nincs megoldás.\n\nKérlek, először rendezd kézzel nagyjából a színeket (az azonos színű gyöngyöket hozd egymás mellé), majd indítsd el újra a megoldót.",
+    "resetAll": "Alaphelyzet",
+    "resetTip": "Minden beállítás visszaállítása és újratöltés"
   }
 }

@@ -71,6 +71,8 @@
     "c_gray": "Gris",
     "title": "Hungarian Rings",
     "failTitle": "El solucionador no encontró nada",
-    "failText": "Cómo funciona el solucionador: prueba muchas secuencias de movimientos a la vez y se queda solo con las más prometedoras (búsqueda por haz). Límite: con una posición muy mezclada puede perderse y no encontrar nada. Eso no demuestra que no exista solución.\n\nPrimero ordena los colores a mano de forma aproximada (junta las bolas del mismo color) y luego inicia el solucionador otra vez."
+    "failText": "Cómo funciona el solucionador: prueba muchas secuencias de movimientos a la vez y se queda solo con las más prometedoras (búsqueda por haz). Límite: con una posición muy mezclada puede perderse y no encontrar nada. Eso no demuestra que no exista solución.\n\nPrimero ordena los colores a mano de forma aproximada (junta las bolas del mismo color) y luego inicia el solucionador otra vez.",
+    "resetAll": "Restablecer",
+    "resetTip": "Restablecer todos los ajustes y recargar"
   }
 }
