@@ -34,6 +34,7 @@ Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedd
 - Runs in a Web Worker created from a Blob, so the UI stays responsive.
 - Tries beam widths 30000, 60000, 100000 in turn. Typical solve time is seconds, worst cases up to about a minute.
 - Known limitation: with a fixed single goal the beam search does not always find a path (in one test from one start state only 5 of 16 goals were solved). Then the game shows a message. Choose another goal.
+- When the solver finds nothing, a dialog (translated in every language) explains briefly how the solver works and its limits, and asks the player to first sort the colors roughly by hand (bring beads of the same color together) and then start the solver again.
 - Hint plan: a list of single steps `[ring, +1/-1]`. If the player plays the suggested step it is removed, otherwise the inverse step is prepended.
 
 ## Usage
