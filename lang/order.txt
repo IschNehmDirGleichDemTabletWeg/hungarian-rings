@@ -1,0 +1,13 @@
+# Order of languages in the menu (one id per line = file name without extension).
+# Languages not listed here are appended alphabetically.
+de-de
+en-us
+hu-hu
+fr-fr
+es-es
+it-it
+pt-pt
+nl-nl
+cs-cz
+pl-pl
+eo

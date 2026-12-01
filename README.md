@@ -59,6 +59,7 @@ Hungarian Rings was patented as a puzzle in the 1980s by Ernő Pap, sold by Poli
 - `src/template.html` - game source with placeholders for goals, solver and languages
 - `sound/` - move sounds (`.mp3`, `.wav` or `.ogg`, short clips under 1 s). One is played at random per ring step. Add more files and run `build.py`.
 - `lang/` - one `<id>.json` and one `<id>.png` flag per language, e.g. `de-de.json` / `de-de.png`
+- `fonts/` - embedded title font (Lilita One) and its license
 - `VERSION` - version number shown in the game (edit it, then run `build.py`)
 - `build.py` - builds `index.html` from the template, the solver and all languages in `lang/` (`python3 build.py`)
 - `solver/wasm/beam.c` - beam search solver in C, `beam.wasm` is the compiled version embedded in the game
@@ -78,7 +79,8 @@ The game supports every language that has a file in `lang/`. To add one (e.g. It
 1. Copy `lang/en-us.json` to `lang/it-it.json` (lowercase `language-REGION`, same name as the flag file).
 2. Set `"code"` (short code shown in the menu, e.g. `IT`), `"name"` (language name in that language) and translate every value in `"strings"`. Keep placeholders like `{n}`, `{s}`, `{p}`, `{list}` unchanged. Missing keys fall back to English.
 3. Add the flag as `lang/it-it.png`: **PNG, 48 x 32 px (3:2)**. Without a flag file only the code is shown.
-4. Run `python3 build.py`. The new language appears in the menu automatically.
+4. Optional: add the id to `lang/order.txt` to choose its position in the menu (otherwise it is appended alphabetically).
+5. Run `python3 build.py`. The new language appears in the menu automatically.
 
 The start language is the browser language if available (exact match, then same language), otherwise English. The choice is stored in `localStorage`.
 
@@ -88,20 +90,28 @@ The start language is the browser language if available (exact match, then same 
 |------|----------|------|
 | DE | Deutsch | `lang/de-de.json` |
 | EN | English | `lang/en-us.json` |
-| CS | Cestina (Czech) | `lang/cs-cz.json` |
-| ES | Espanol | `lang/es-es.json` |
-| FR | Francais | `lang/fr-fr.json` |
 | HU | Magyar | `lang/hu-hu.json` |
+| FR | Francais | `lang/fr-fr.json` |
+| ES | Espanol | `lang/es-es.json` |
 | IT | Italiano | `lang/it-it.json` |
-| PL | Polski | `lang/pl-pl.json` |
 | PT | Portugues (Portugal) | `lang/pt-pt.json` |
+| NL | Nederlands | `lang/nl-nl.json` |
+| CS | Cestina (Czech) | `lang/cs-cz.json` |
+| PL | Polski | `lang/pl-pl.json` |
+| EO | Esperanto | `lang/eo.json` |
+
+The menu order is defined in `lang/order.txt` (one id per line). Languages that are not listed there are appended alphabetically.
 
 **Note: translations may contain errors.** German and English are the reference translations. The other languages were machine-translated by Claude and have not been reviewed by native speakers. Corrections via pull request are very welcome. Other scripts (Greek, Cyrillic, ...) work the same way: just add `lang/<id>.json` and `lang/<id>.png`.
 
 ## Changelog
 
+### v1.4
+- Title in comic style (font "Lilita One", SIL OFL, embedded) on two centered lines, with black outline and mother-of-pearl fill; header buttons centered below.
+- "Done" and "Build" buttons with a mother-of-pearl gradient.
+
 ### v1.3
-- New languages: Czech, Spanish, French, Hungarian, Italian, Polish, Portuguese (machine-translated, review welcome). Long toggle labels shrink to fit.
+- New languages: Czech, Spanish, French, Hungarian, Italian, Polish, Portuguese, Dutch and Esperanto (machine-translated, review welcome). Menu order is set in `lang/order.txt`. Long toggle labels shrink to fit.
 - Version number shown behind the title (taken from the file `VERSION` by `build.py`).
 - Red is now a true red (was too close to pink).
 - The target list is a custom dropdown with round dots in the classic colors (red, black, yellow, blue) instead of emoji.

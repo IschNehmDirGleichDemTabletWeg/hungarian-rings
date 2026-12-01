@@ -8,9 +8,13 @@ goals = [l for l in open('solver/tools/goals.txt').read().split('\n')[1:] if len
 wasm = base64.b64encode(open('solver/wasm/beam.wasm', 'rb').read()).decode()
 
 langs = []
-FIRST = ['de-de', 'en-us']  # shown first in the menu, the rest alphabetical
-for path in sorted(glob.glob('lang/*.json'), key=lambda p: (os.path.splitext(os.path.basename(p))[0].lower() not in FIRST, FIRST.index(os.path.splitext(os.path.basename(p))[0].lower()) if os.path.splitext(os.path.basename(p))[0].lower() in FIRST else 0, p)):
-    lid = os.path.splitext(os.path.basename(path))[0].lower()
+order = []
+if os.path.exists('lang/order.txt'):
+    order = [l.strip().lower() for l in open('lang/order.txt', encoding='utf-8') if l.strip() and not l.startswith('#')]
+paths = {os.path.splitext(os.path.basename(p))[0].lower(): p for p in glob.glob('lang/*.json')}
+ids = [i for i in order if i in paths] + sorted(i for i in paths if i not in order)
+for lid in ids:
+    path = paths[lid]
     data = json.load(open(path, encoding='utf-8'))
     flag = ''
     png = os.path.join('lang', lid + '.png')
@@ -28,9 +32,10 @@ for path in sorted(glob.glob('sound/*')):
         sounds.append('data:' + mime + ';base64,' + base64.b64encode(open(path, 'rb').read()).decode())
         print('sound:', os.path.basename(path))
 
+font = base64.b64encode(open('fonts/lilita-one-latin-400-normal.woff2', 'rb').read()).decode()
 version = open('VERSION', encoding='utf-8').read().strip()
 lj = json.dumps(langs, ensure_ascii=False).replace('</', '<\\/')
 t = open('src/template.html', encoding='utf-8').read()
-out = t.replace('__GOALS__', json.dumps(goals)).replace('__WASM__', wasm).replace('__LANGS__', lj).replace('__SOUNDS__', json.dumps(sounds)).replace('__VERSION__', version)
+out = t.replace('__GOALS__', json.dumps(goals)).replace('__WASM__', wasm).replace('__LANGS__', lj).replace('__SOUNDS__', json.dumps(sounds)).replace('__VERSION__', version).replace('__FONT__', font)
 open('index.html', 'w', encoding='utf-8').write(out)
 print('index.html written')
