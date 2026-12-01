@@ -52,7 +52,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;pos
 .crow{display:flex;align-items:center;gap:10px;margin:6px 0}.crow .fsel{margin:0;flex:1}
 .sw{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.35);flex:none}
 .btns2{display:flex;gap:8px;margin-top:14px}
-#goalsel{flex:1;min-width:0;padding:12px 8px;font-size:15px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+#goalwrap{flex:1;min-width:0;position:relative;display:flex}
+#goalsel{flex:1;min-width:0;text-align:left;padding:12px 8px;font-size:15px;white-space:nowrap;overflow:hidden;display:flex;align-items:center;gap:0}
+#goalsel .cv{margin-left:auto;padding-left:6px}
+#goalmenu{display:none;position:absolute;left:0;right:0;bottom:100%;z-index:6;list-style:none;margin:0 0 4px;padding:4px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-height:60vh;overflow:auto}
+#goalmenu.open{display:block}
+#goalmenu li{padding:10px 8px;border-radius:8px;cursor:pointer;font-size:15px;white-space:nowrap}
+#goalmenu li:hover,#goalmenu li.sel{background:var(--bg)}
+.dot{display:inline-block;width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.45);vertical-align:-2px;margin:0 2px 0 3px}
 #bauen{flex:none;width:96px}
 #langbtn img,#langmenu img{width:24px;height:16px;border-radius:2px;display:block;border:1px solid var(--bd)}
 #langmenu{display:none;position:absolute;right:0;top:100%;z-index:5;list-style:none;margin:2px 0 0;padding:4px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.2);min-width:150px}
@@ -74,7 +81,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;pos
 </div>
 <svg id="svg" viewBox="130 670 1030 1230" role="img" aria-label="Hungarian Rings"></svg>
 <div id="status"></div>
-<div class="bar"><select id="goalsel"></select><button id="bauen" data-i18n="build"></button></div>
+<div class="bar"><div id="goalwrap"><button id="goalsel" aria-haspopup="listbox"></button><ul id="goalmenu" role="listbox"></ul></div><button id="bauen" data-i18n="build"></button></div>
 <p class="small" id="count"></p>
 
 <p class="small" style="margin-top:16px"><span data-i18n="source"></span> <a href="https://github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings">github.com/IschNehmDirGleichDemTabletWeg/hungarian-rings</a> (Apache-2.0)</p>
@@ -117,7 +124,7 @@ var NEED={R:11,K:10,Y:9,B:8};
 var RING={T:[0,2,3,4,5,6,7,8,9,10,11,12,13,14,15,1,23,22,21,20],B:[0,19,18,17,16,1,24,25,26,27,28,29,30,31,32,33,34,35,36,37]};
 var P0=[[850,1260],[430,1285],[905,1345],[940,1435],[945,1530],[920,1620],[870,1710],[795,1775],[700,1805],[600,1810],[510,1790],[430,1730],[370,1640],[335,1555],[335,1455],[365,1360],[510,1335],[600,1360],[695,1365],[790,1330],[770,1215],[680,1190],[590,1195],[500,1220],[380,1205],[350,1110],[350,1025],[385,940],[440,865],[515,800],[595,775],[685,775],[775,800],[850,855],[905,920],[940,1010],[945,1105],[920,1195]];
 var P=P0.map(function(p){return [1290-p[0],2590-p[1]];});
-var PAL={red:"#D6455D",yellow:"#F2C500",green:"#2E9E4F",blue:"#1E7FD8",white:"#F4F4F0",black:"#1b1b1b",orange:"#F28A1E",purple:"#8E4FC9",pink:"#F277B5",turquoise:"#1BB8B0",brown:"#8B5A34",gray:"#8A8D91"};
+var PAL={red:"#D12323",yellow:"#F2C500",green:"#2E9E4F",blue:"#1E7FD8",white:"#F4F4F0",black:"#1b1b1b",orange:"#F28A1E",purple:"#8E4FC9",pink:"#F277B5",turquoise:"#1BB8B0",brown:"#8B5A34",gray:"#8A8D91"};
 var PKEYS=["red","yellow","green","blue","white","black","orange","purple","pink","turquoise","brown","gray"];
 var LET=["R","K","Y","B"];
 var SCHEMES={classic:["red","black","yellow","blue"],contrast:["red","black","white","turquoise"],cb:["orange","black","white","blue"],candy:["pink","turquoise","yellow","purple"],nature:["green","brown","orange","blue"],sunset:["purple","orange","pink","yellow"],ocean:["blue","turquoise","white","orange"],retro:["brown","turquoise","yellow","pink"],spring:["green","pink","yellow","blue"],summer:["red","yellow","turquoise","white"],autumn:["orange","brown","green","yellow"],winter:["white","blue","gray","red"]};
@@ -300,17 +307,27 @@ document.addEventListener("keydown",function(e){
 var map={a:["T",-1],s:["T",1],k:["B",-1],l:["B",1]};
 if(map[e.key]&&!editMode)move(map[e.key][0],map[e.key][1],1);
 });
-var EMO={red:"\uD83D\uDD34",yellow:"\uD83D\uDFE1",green:"\uD83D\uDFE2",blue:"\uD83D\uDD35",white:"\u26AA",black:"\u26AB",orange:"\uD83D\uDFE0",purple:"\uD83D\uDFE3",brown:"\uD83D\uDFE4",pink:"\uD83E\uDE77",turquoise:"\uD83E\uDE75",gray:"\uD83E\uDE76"};
-function runs(s,cy){var a=cy.map(function(i){return s[i];}),n=a.length,st=0,i,o="";
+function runs(s,cy){var a=cy.map(function(i){return s[i];}),n=a.length,st=0,i,o=[];
 for(i=0;i<n;i++)if(a[i]!==a[(i+n-1)%n]){st=i;break;}
-for(i=0;i<n;i++){var c=a[(st+i)%n];if(c!==a[(st+i+n-1)%n])o+=EMO[SLOT[LET.indexOf(c)]];}return o;}
-var sel=document.getElementById("goalsel");
-GL.forEach(function(g,i){sel.appendChild(new Option((i+1)+": "+t("top")+" "+runs(g,RING.T)+" \u00B7 "+t("bottom")+" "+runs(g,RING.B),String(i)));});
+for(i=0;i<n;i++){var c=a[(st+i)%n];if(c!==a[(st+i+n-1)%n])o.push(PAL[SCHEMES.classic[LET.indexOf(c)]]);}return o;}
+function goalLabel(i){var s=document.createElement("span"),g=GL[i];
+function add(txt){s.appendChild(document.createTextNode(txt));}
+function dots(a){a.forEach(function(h){var d=document.createElement("i");d.className="dot";d.style.background=h;s.appendChild(d);});}
+add((i+1)+": "+t("top")+" ");dots(runs(g,RING.T));add(" \u00B7 "+t("bottom")+" ");dots(runs(g,RING.B));return s;}
+var sel=document.getElementById("goalsel"),gmenu=document.getElementById("goalmenu");
+function fillGoals(){
+sel.innerHTML="";sel.appendChild(goalLabel(target));var cv=document.createElement("span");cv.className="cv";cv.textContent="\u25BE";sel.appendChild(cv);
+gmenu.innerHTML="";
+GL.forEach(function(g,i){var li=document.createElement("li");li.setAttribute("role","option");if(i===target)li.className="sel";li.appendChild(goalLabel(i));
+li.onclick=function(){gmenu.className="";chooseGoal(i);};gmenu.appendChild(li);});
+}
 function applyTarget(){editMode=false;if(target>=0)load(GL[target],null);else load(DEFAULT_STATE,expand(DEFAULT_PLAN));}
-sel.onchange=function(){if(busy){sel.value=String(target);return;}target=parseInt(sel.value,10);try{localStorage.setItem("kg_target",String(target));}catch(e){}applyTarget();};
-try{var sv=parseInt(localStorage.getItem("kg_target"),10);if(sv>=0&&sv<GL.length){target=sv;sel.value=String(sv);}}catch(e){}
+function chooseGoal(i){if(busy)return;target=i;try{localStorage.setItem("kg_target",String(target));}catch(e){}applyTarget();fillGoals();}
+sel.onclick=function(e){e.stopPropagation();gmenu.className=gmenu.className?"":"open";};
+document.addEventListener("click",function(){gmenu.className="";});
+try{var sv=parseInt(localStorage.getItem("kg_target"),10);if(sv>=0&&sv<GL.length)target=sv;}catch(e){}
 function applyColors(){
-LET.forEach(function(l){var h=hexOf(l),d=lum(h)<0.2;GRAD[l][0].setAttribute("stop-color",mix(h,"w",d?0.28:0.55));GRAD[l][1].setAttribute("stop-color",h);GRAD[l][2].setAttribute("stop-color",mix(h,"k",d?0.55:0.42));
+LET.forEach(function(l){var h=hexOf(l),d=lum(h)<0.2;GRAD[l][0].setAttribute("stop-color",mix(h,"w",d?0.28:0.45));GRAD[l][1].setAttribute("stop-color",h);GRAD[l][2].setAttribute("stop-color",mix(h,"k",d?0.55:0.42));
 var b=document.querySelector('#edit [data-c="'+l+'"]');if(b){b.style.background=h;b.style.color=lum(h)>0.6?"#1b1b1b":"#fff";}});
 if(typeof fillGoals==="function"&&sel)fillGoals();
 }
@@ -341,7 +358,6 @@ var ss=document.getElementById("schemesel");if(ss)ss.value=schemeOf();
 document.querySelectorAll("#themeseg [data-th]").forEach(function(b){b.className=(b.dataset.th===THEME)?"sel":"";});
 document.querySelectorAll("#soundseg [data-snd]").forEach(function(b){b.className=((b.dataset.snd==="on")===SND_ON)?"sel":"";});
 }
-function fillGoals(){var cur=sel.value;sel.innerHTML="";GL.forEach(function(g,i){sel.appendChild(new Option((i+1)+": "+t("top")+" "+runs(g,RING.T)+" \u00B7 "+t("bottom")+" "+runs(g,RING.B),String(i)));});sel.value=cur||String(target);}
 var lbtn=document.getElementById("langbtn"),lmenu=document.getElementById("langmenu");
 function flagImg(l){return l.flag?'<img alt="" src="'+l.flag+'">':"";}
 function applyLang(){
@@ -374,7 +390,7 @@ function closeHelp(){lb.className="";}
 document.getElementById("helpbtn").onclick=function(e){e.stopPropagation();lb.className="open";};
 document.getElementById("lbx").onclick=closeHelp;
 lb.addEventListener("click",function(e){if(e.target===lb)closeHelp();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeHelp();closeBuild();closeColors();lmenu.className="";}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeHelp();closeBuild();closeColors();lmenu.className="";gmenu.className="";}});
 function pickLang(){
 var want=null;try{want=localStorage.getItem("hr_lang");}catch(e){}
 var ids=LANGS.map(function(l){return l.id;});

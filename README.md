@@ -83,6 +83,9 @@ The start language is the browser language if available (exact match, then same 
 
 ## Changelog
 
+### Unreleased
+- Red is now a true red (was too close to pink). The target list is now a custom dropdown with real colored dots (no emoji), always showing the classic colors (red, black, yellow, blue) as round dots on every device.
+
 ### v1.2
 - Colors lightbox: Auto / Light / Dark theme, 12 bead colors (red, yellow, green, blue, white, black, orange, purple, pink, turquoise, brown, gray) chosen per group via dropdown (no duplicates), 12 preset color schemes (classic, high contrast, color-blind friendly, candy, nature, sunset, ocean, retro, spring, summer, autumn, winter), reset. Stored in the browser.
 - Sound: short move sounds (recordings by the author), a random one per ring step, switchable in the Colors menu.
