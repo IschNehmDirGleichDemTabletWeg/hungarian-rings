@@ -35,8 +35,8 @@ button.hint{background:var(--acc);border-color:var(--acc);color:#fff}
 .bar{display:flex;gap:6px;margin:10px 0}
 .bar button{font-size:14px;padding:12px 2px}
 #edit{display:none;gap:6px;margin:6px 0}
-#edit button{font-size:14px;padding:10px 2px;font-weight:600;border:3px solid transparent}
-#edit button.sel{border-color:var(--acc)}
+#edit button{font-size:14px;padding:10px 2px;font-weight:600;border:5px solid transparent}
+#edit button.sel{border-color:#64FF35}
 #status{font-size:15px;margin:6px 0;min-height:22px}
 #status.ok{color:var(--ok);font-weight:600}
 .small{font-size:13px;color:var(--tx2)}
@@ -73,7 +73,7 @@ header{display:flex;flex-direction:column;align-items:center;gap:2px;position:re
 button#done,button#bauen{background:radial-gradient(ellipse at 22% 18%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 55%),linear-gradient(125deg,#ffc0df 0%,#bcdaff 24%,#c2f9dc 46%,#ffe9af 66%,#e6c0ff 86%,#b9d8ff 100%);border:1px solid #aaa2c0;color:#3f3a52;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.85);box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -3px 5px rgba(130,120,170,.35),0 2px 5px rgba(0,0,0,.3)}
 button#done:hover,button#bauen:hover{filter:brightness(1.06)}
 button#bauen.on{box-shadow:inset 0 3px 6px rgba(90,50,0,.6);filter:brightness(.93)}
-#edit button[data-c="K"]{border-color:rgba(255,255,255,.35)}
+#edit button[data-c="K"]:not(.sel){border-color:rgba(255,255,255,.35)}
 </style>
 </head>
 <body>
