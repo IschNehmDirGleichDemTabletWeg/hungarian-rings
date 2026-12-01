@@ -5,7 +5,6 @@ A browser version of the classic two-ring bead puzzle "Hungarian Rings" (E. Pap 
 **Play it online: https://ischnehmdirgleichdemtabletweg.github.io/hungarian-rings/**
 
 Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedded as WebAssembly). No server, no dependencies.
-<img width="357" height="482" alt="grafik" src="https://github.com/user-attachments/assets/94a67e97-e0cc-4bc7-92a8-b4f9cb8af2fb" />
 
 ## Features
 
