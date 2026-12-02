@@ -6,7 +6,7 @@ A browser version of the classic two-ring bead puzzle "Hungarian Rings" (E. Pap 
 
 Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedded as WebAssembly). No server, no dependencies.
 
-<img width="723" height="1568" alt="grafik" src="https://github.com/user-attachments/assets/a5af6603-0b8d-4601-b746-068724e789d5" />
+<img width="300" height="650" alt="grafik" src="https://github.com/user-attachments/assets/a5af6603-0b8d-4601-b746-068724e789d5" />
 
 ## Features
 
