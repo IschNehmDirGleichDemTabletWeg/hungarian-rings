@@ -34,8 +34,12 @@ for path in sorted(glob.glob('sound/*')):
 
 font = base64.b64encode(open('fonts/lilita-one-latin-400-normal.woff2', 'rb').read()).decode()
 version = open('VERSION', encoding='utf-8').read().strip()
+def b64f(p): return base64.b64encode(open(p, 'rb').read()).decode()
+icon_svg = 'data:image/svg+xml;base64,' + b64f('icon/favicon.svg')
+icon_32 = 'data:image/png;base64,' + b64f('icon/favicon-32.png')
+icon_apple = 'data:image/png;base64,' + b64f('icon/apple-touch-icon.png')
 lj = json.dumps(langs, ensure_ascii=False).replace('</', '<\\/')
 t = open('src/template.html', encoding='utf-8').read()
-out = t.replace('__GOALS__', json.dumps(goals)).replace('__WASM__', wasm).replace('__LANGS__', lj).replace('__SOUNDS__', json.dumps(sounds)).replace('__VERSION__', version).replace('__FONT__', font)
+out = t.replace('__GOALS__', json.dumps(goals)).replace('__WASM__', wasm).replace('__LANGS__', lj).replace('__SOUNDS__', json.dumps(sounds)).replace('__VERSION__', version).replace('__FONT__', font).replace('__ICONSVG__', icon_svg).replace('__ICON32__', icon_32).replace('__ICONAPPLE__', icon_apple)
 open('index.html', 'w', encoding='utf-8').write(out)
 print('index.html written')

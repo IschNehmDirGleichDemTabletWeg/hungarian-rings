@@ -66,6 +66,7 @@ Hungarian Rings was patented as a puzzle in the 1980s by Ernő Pap, sold by Poli
 - `lang/` - one `<id>.json` and one `<id>.png` flag per language, e.g. `de-de.json` / `de-de.png`
 - `fonts/` - embedded title font (Lilita One) and its license
 - `VERSION` - version number shown in the game (edit it, then run `build.py`)
+- `icon/` - favicon (SVG, PNG 32x32, ICO) and apple-touch-icon (180x180 PNG), embedded into `index.html` by `build.py`
 - `build.py` - builds `index.html` from the template, the solver and all languages in `lang/` (`python3 build.py`)
 - `solver/wasm/beam.c` - beam search solver in C, `beam.wasm` is the compiled version embedded in the game
 - `solver/wasm/test*.js` - Node tests for the wasm solver
