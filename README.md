@@ -111,6 +111,15 @@ The menu order is defined in `lang/order.txt` (one id per line). Languages that 
 
 ## Changelog
 
+### v1.5
+- Four curved banana-shaped rotation buttons with curved arrows next to the rings (replace the round buttons).
+- Touch control: drag a finger (or the mouse) around a ring to rotate it, one step per bead, with smooth bead motion.
+- Dialog (all languages) when the solver finds nothing: explains briefly how the solver works, its limits, and asks to sort the colors roughly by hand first and then start the solver again.
+- Pearl "Reset" button at the bottom: clears saved settings and reloads the page fresh.
+- Selected color button in Build mode has a bright green border (#64FF35), also on the black button.
+- Shuffle now solves the shuffled position directly.
+- README: screenshot added.
+
 ### v1.4
 - Title in comic style (font "Lilita One", SIL OFL, embedded) on two centered lines, with black outline and mother-of-pearl fill; header buttons centered below.
 - "Done" and "Build" buttons with a mother-of-pearl gradient.
