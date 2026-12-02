@@ -10,6 +10,7 @@ Single self-contained file: `index.html` (HTML + SVG + JavaScript, solver embedd
 
 ## Features
 
+- Touch control: drag a finger around a ring to rotate it (one step per bead), or tap the curved banana-shaped arrow buttons next to each ring. Mouse dragging works too.
 - Two interlocking rings with 38 beads, turn each ring clockwise or counter-clockwise with the four curved arrow buttons (keyboard: `a` / `s` = top ring, `k` / `l` = bottom ring).
 - **Goal dropdown**: choose one of the 16 possible solved arrangements (every colour forms one contiguous row on a ring). Choosing a goal shows that solved board right away.
 - **Mischen / Shuffle** (button in the upper ring): shuffles the board from the chosen goal, so the puzzle is always solvable.

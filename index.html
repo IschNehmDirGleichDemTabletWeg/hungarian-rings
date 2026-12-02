@@ -18,12 +18,12 @@ h1{white-space:nowrap;font-size:16px;font-weight:600;margin:2px 0 0;display:flex
 .logo{width:300px;max-width:100%;height:auto;flex:none;overflow:visible}
 .lt{font-family:"Lilita One",system-ui,sans-serif;font-size:40px;letter-spacing:.5px}
 a{color:var(--acc)}
-svg{width:100%;height:auto;display:block;touch-action:manipulation}
-.bead{transition:transform .13s linear}
+svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.bead{transition:transform .13s linear}svg.dragging .bead{transition:transform .065s linear}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
 .card h2{font-size:13px;font-weight:600;margin:0 0 6px}
-.abtn{cursor:pointer}.abtn .bg{fill:var(--card);stroke:var(--bd);stroke-width:3}.abtn path{stroke:var(--tx);fill:none}.abtn polygon{fill:var(--tx)}.abtn.hint .bg{fill:var(--acc);stroke:var(--acc)}.abtn.hint path{stroke:#fff}.abtn.hint polygon{fill:#fff}#togg{cursor:pointer}
+.abtn{cursor:pointer}.abtn .bb{fill:none;stroke:var(--bd);stroke-width:92;stroke-linecap:round}.abtn .bf{fill:none;stroke:var(--card);stroke-width:84;stroke-linecap:round}.abtn .ar{fill:none;stroke:var(--tx);stroke-width:14;stroke-linecap:round}.abtn polygon{fill:var(--tx)}.abtn.hint .bb,.abtn.hint .bf{stroke:var(--acc)}.abtn.hint .ar{stroke:#fff}.abtn.hint polygon{fill:#fff}#togg{cursor:pointer}
 .btns{display:flex;gap:8px}
 button{flex:1;font:inherit;font-size:15px;padding:12px 6px;min-height:48px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
 button:active{transform:scale(.97)}
@@ -155,7 +155,7 @@ function lum(h){var c=hx(h);return (0.299*c[0]+0.587*c[1]+0.114*c[2])/255;}
 function hexOf(l){return PAL[SLOT[LET.indexOf(l)]];}
 var NS="http://www.w3.org/2000/svg";
 var svg=document.getElementById("svg");
-var ARW={},togR,togT;
+var ARW={},togR,togT,CT={T:[646,1094],B:[646,1524]};
 var bead=[],beadAt=[],col=[],hist=[],plan=null,base=DEFAULT_STATE,basePlan=null,busy=false,showHint=false;
 var editMode=false,brush="R",msg="",solving=false,failed=false,worker=null,gen=0,pending=[],prog={k:"calc"};
 function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
@@ -185,22 +185,24 @@ svg.appendChild(g);bead.push(g);
 })(i);
 }
 var t=el("text",{id:"mid",x:645,y:1530,"text-anchor":"middle","font-size":40,"font-weight":600,fill:"var(--tx)"});svg.appendChild(t);
-function arrow(cx,cy,dir,r){
-var g=el("g",{"class":"abtn"}),s=el("g",{});
-if(dir<0)s.setAttribute("transform","translate("+(2*cx)+",0) scale(-1,1)");
-s.appendChild(el("circle",{"class":"bg",cx:cx,cy:cy,r:66}));
-var R=34,a0=-50*Math.PI/180,a1=230*Math.PI/180;
-var x0=cx+R*Math.cos(a0),y0=cy+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);
-s.appendChild(el("path",{d:"M"+x0+" "+y0+" A"+R+" "+R+" 0 1 1 "+x1+" "+y1,"stroke-width":11,"stroke-linecap":"round"}));
-var tx=-Math.sin(a1),ty=Math.cos(a1),nx=Math.cos(a1),ny=Math.sin(a1);
-var tip=[x1+tx*22,y1+ty*22],p1=[x1+nx*15,y1+ny*15],p2=[x1-nx*15,y1-ny*15];
-s.appendChild(el("polygon",{points:tip.join(",")+" "+p1.join(",")+" "+p2.join(",")}));
-g.appendChild(s);
-g.addEventListener("click",function(){move(r,dir,1);});
+function banana(cx,cy,side,r,d){
+var R=453,half=23*Math.PI/180,ar=18*Math.PI/180,base=side<0?Math.PI:0;
+function Pt(a){return [cx+R*Math.cos(a),cy+R*Math.sin(a)];}
+function arc(a0,a1,sw){var p0=Pt(a0),p1=Pt(a1);return "M"+p0[0].toFixed(1)+" "+p0[1].toFixed(1)+" A"+R+" "+R+" 0 0 "+sw+" "+p1[0].toFixed(1)+" "+p1[1].toFixed(1);}
+var g=el("g",{"class":"abtn"});
+var body=arc(base-half,base+half,1);
+g.appendChild(el("path",{"class":"bb",d:body}));
+g.appendChild(el("path",{"class":"bf",d:body}));
+var inc=(side>0),a0=inc?base-ar:base+ar,a1=inc?base+ar:base-ar;
+g.appendChild(el("path",{"class":"ar",d:arc(a0,a1,inc?1:0)}));
+var tx=inc?-Math.sin(a1):Math.sin(a1),ty=inc?Math.cos(a1):-Math.cos(a1),nx=Math.cos(a1),ny=Math.sin(a1),q=Pt(a1);
+var tip=[q[0]+tx*34,q[1]+ty*34],p1=[q[0]+nx*26,q[1]+ny*26],p2=[q[0]-nx*26,q[1]-ny*26];
+g.appendChild(el("polygon",{points:tip.join(",")+" "+p1.join(",")+" "+p2.join(",")}));
+g.addEventListener("click",function(){move(r,d,1);});
 svg.appendChild(g);return g;
 }
-ARW["T-1"]=arrow(200,1080,-1,"T");ARW["T1"]=arrow(1090,1080,1,"T");
-ARW["B-1"]=arrow(200,1605,-1,"B");ARW["B1"]=arrow(1090,1605,1,"B");
+ARW["T-1"]=banana(CT.T[0],CT.T[1],-1,"T",-1);ARW["T1"]=banana(CT.T[0],CT.T[1],1,"T",1);
+ARW["B-1"]=banana(CT.B[0],CT.B[1],-1,"B",-1);ARW["B1"]=banana(CT.B[0],CT.B[1],1,"B",1);
 var tg=el("g",{id:"togg"});
 togR=el("rect",{x:515,y:1555,width:260,height:100,rx:22,fill:"var(--card)",stroke:"var(--bd)","stroke-width":3});
 togT=el("text",{x:645,y:1618,"text-anchor":"middle","font-size":42,"font-weight":600,fill:"var(--tx)"});
@@ -239,6 +241,30 @@ for(var j=0;j<20;j++){nb[c[(j+d+20)%20]]=beadAt[c[j]];}
 beadAt=nb;
 for(var s=0;s<38;s++)place(beadAt[s],s);
 }
+var drag=null;
+function svgPt(e){var m=svg.getScreenCTM().inverse(),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(m);return [q.x,q.y];}
+svg.addEventListener("pointerdown",function(e){
+if(editMode||busy||(e.target.closest&&e.target.closest(".abtn,#togg,#startb")))return;
+var q=svgPt(e),r=null,best=1e9,k;
+for(k in CT){var dd=Math.hypot(q[0]-CT[k][0],q[1]-CT[k][1]);if(dd<best){best=dd;r=k;}}
+if(best>400)return;
+drag={r:r,id:e.pointerId,last:Math.atan2(q[1]-CT[r][1],q[0]-CT[r][0]),acc:0,t:0};
+svg.classList.add("dragging");try{svg.setPointerCapture(e.pointerId);}catch(x){}
+});
+svg.addEventListener("pointermove",function(e){
+if(!drag||e.pointerId!==drag.id)return;
+var q=svgPt(e),c=CT[drag.r];
+if(Math.hypot(q[0]-c[0],q[1]-c[1])<140)return;
+var a=Math.atan2(q[1]-c[1],q[0]-c[0]),da=a-drag.last;
+if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;
+drag.last=a;drag.acc+=da;
+var stp=2*Math.PI/20,now=Date.now();
+if(drag.acc>2*stp)drag.acc=2*stp;if(drag.acc<-2*stp)drag.acc=-2*stp;
+if(Math.abs(drag.acc)>=stp&&now-drag.t>=65){var d=drag.acc>0?1:-1;drag.acc-=d*stp;drag.t=now;
+step(drag.r,d);playMove();hist.push([drag.r,d]);note(drag.r,d);update();}
+});
+function endDrag(e){if(drag&&e.pointerId===drag.id){drag=null;svg.classList.remove("dragging");}}
+svg.addEventListener("pointerup",endDrag);svg.addEventListener("pointercancel",endDrag);
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
 async function move(r,d,n){
 if(busy)return;busy=true;
